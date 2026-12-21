@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dracxvil — Personal Space &amp; Creative Scrapbook</title>
+  <meta name="description" content="Personal creative scrapbook, live game dev streams on Twitch, devlog notes, and creative experiments by Gopal Krishna (Dracxvil).">
+  <link rel="canonical" href="https://dracxvil.github.io/personal.html">
+
+  <!-- Distinctive Google Fonts: Fraunces, Plus Jakarta Sans, Caveat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Global Header -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-link" aria-label="Dracxvil Portfolio Homepage">
+        <span class="rune-mark" aria-hidden="true">✦</span>
+        <span>DRACXVIL</span>
+        <span class="brand-subtitle">Creative Space</span>
+      </a>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+        ☰ Menu
+      </button>
+
+      <nav id="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">← Portfolio Home</a></li>
+          <li><a href="index.html#projects" class="nav-link">Projects</a></li>
+          <li><a href="index.html#about" class="nav-link">About</a></li>
+          <li><a href="personal.html" class="nav-link active nav-link-personal">Personal</a></li>
+          <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- Personal Intro / Scrapbook Hero -->
+    <section class="section personal-hero" aria-labelledby="personal-title">
+      <div class="container">
+        <div class="personal-header-card">
+          <div class="personal-stamp-badge">✦ VOL. 1 · CREATIVE ARCHIVE ✦</div>
+          <span class="font-accent" style="display:block; margin-bottom: 0.35rem; font-size: 1.6rem; color: var(--rose-200);">~ gopal's personal log &amp; stream nook ~</span>
+          <h1 id="personal-title" style="font-size: clamp(2.1rem, 4.6vw, 3.2rem); margin-bottom: 1.25rem;">
+            A cozy corner for streams, sketches, and creative thoughts.
+          </h1>
+          <p class="personal-intro-text">
+            Welcome to my personal corner of the internet. While my main portfolio focuses on technical systems and code, this space is dedicated to the creative side: game development live streams on Twitch, design notes, aesthetic inspirations, and ongoing experiments.
+          </p>
+          <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+            I stream live prototyping sessions, test odd game mechanics with chat, and share the imperfect, exploratory process of making things from scratch.
+          </p>
+
+          <div class="hero-actions">
+            <a href="https://twitch.tv/dracxvil" class="btn btn-rose" target="_blank" rel="noopener noreferrer">
+              Follow on Twitch ↗
+            </a>
+            <a href="https://instagram.com/dracxvil" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+              Instagram ↗
+            </a>
+            <a href="index.html" class="btn btn-primary">
+              ← Return to Professional Portfolio
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Celestial Transition Divider -->
+    <div class="celestial-divider" aria-hidden="true">
+      <span class="celestial-star">✦</span>
+    </div>
+
+    <!-- Scrapbook Entries Grid -->
+    <section class="section" aria-labelledby="scrapbook-heading">
+      <div class="container">
+        <header class="section-header">
+          <div class="section-kicker">Scrapbook Entries</div>
+          <h2 id="scrapbook-heading" class="section-title">Streams, Notes &amp; Creative Snippets</h2>
+          <p class="section-subtitle">
+            Curated thoughts and work-in-progress highlights. Powered by an editable JSON data file for effortless expansion.
+          </p>
+        </header>
+
+        <!-- Dynamic Scrapbook Grid -->
+        <div id="scrapbook-grid" class="scrapbook-grid">
+
+          <!-- Card 1: Twitch Stream -->
+          <article class="scrapbook-card">
+            <div class="scrapbook-tape" aria-hidden="true"></div>
+            <div class="scrapbook-badge">✦ Twitch Stream</div>
+            <div style="font-family: var(--font-mono); font-size: 0.72rem; color: #6ee7b7; margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.4rem;">
+              <span style="display:inline-block; width:6px; height:6px; border-radius:50%; background:#6ee7b7; box-shadow:0 0 6px #6ee7b7;"></span> LIVE PROTOTYPING // TWITCH.TV/DRACXVIL
+            </div>
+            <h3 class="scrapbook-title">Live Game Dev &amp; Prototyping Streams</h3>
+            <p class="scrapbook-summary">
+              Building mechanics live on Twitch, discussing system architecture, and testing chat-interactive features with viewers in real time. It's where TypeFighterOnStream was tested and refined through live viewer feedback.
+            </p>
+            <div style="display:flex; gap:0.6rem; margin-bottom:1.1rem; flex-wrap:wrap;">
+              <a href="https://twitch.tv/dracxvil" class="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer">
+                Visit Twitch Channel ↗
+              </a>
+            </div>
+            <ul class="scrapbook-tags" aria-label="Tags">
+              <li class="scrapbook-tag">#Streaming</li>
+              <li class="scrapbook-tag">#LivePrototyping</li>
+              <li class="scrapbook-tag">#Community</li>
+              <li class="scrapbook-tag">#Twitch</li>
+            </ul>
+          </article>
+
+          <!-- Card 2: Dev Note -->
+          <article class="scrapbook-card">
+            <div class="scrapbook-tape" aria-hidden="true"></div>
+            <div class="scrapbook-badge">✦ Devlog Note</div>
+            <h3 class="scrapbook-title">Dev Note: Why Chat-Driven Mechanics Fascinate Me</h3>
+            <p class="scrapbook-summary">
+              Most streaming games treat the chat room as a novelty voting poll. With TypeFighter, I wanted chat messages to become physical game entities with weight, pacing, and threat. The chaotic tension when a raid happens and a flood of words rushes the screen proved that audience input can fundamentally change game feel.
+            </p>
+            <div style="display:flex; gap:0.6rem; margin-bottom:1.1rem; flex-wrap:wrap;">
+              <a href="projects/typefighteronstream.html" class="btn btn-secondary btn-sm">
+                View Projects ↗
+              </a>
+            </div>
+            <ul class="scrapbook-tags" aria-label="Tags">
+              <li class="scrapbook-tag">#GameDesign</li>
+              <li class="scrapbook-tag">#AudienceInteraction</li>
+              <li class="scrapbook-tag">#GameFeel</li>
+            </ul>
+          </article>
+
+          <!-- Card 3: Inspirations -->
+          <article class="scrapbook-card">
+            <div class="scrapbook-tape" aria-hidden="true"></div>
+            <div class="scrapbook-badge">✦ Inspiration</div>
+            <div style="display:flex; gap:0.5rem; margin-bottom:0.75rem; align-items:center;">
+              <span style="display:inline-block; width:14px; height:14px; border-radius:50%; background:#b9a9d1; box-shadow:0 0 8px rgba(185,169,209,0.5);"></span>
+              <span style="display:inline-block; width:14px; height:14px; border-radius:50%; background:#d8a4b8; box-shadow:0 0 8px rgba(216,164,184,0.5);"></span>
+              <span style="display:inline-block; width:14px; height:14px; border-radius:50%; background:#7e94b5; box-shadow:0 0 8px rgba(126,148,181,0.5);"></span>
+              <span style="display:inline-block; width:14px; height:14px; border-radius:50%; background:#21253c; border:1px solid rgba(185,169,209,0.3);"></span>
+              <span class="font-accent" style="margin-left:auto; font-size:1.15rem; color:var(--text-muted);">twilight palette</span>
+            </div>
+            <h3 class="scrapbook-title">Aesthetic Worlds &amp; Dreamy Visuals</h3>
+            <p class="scrapbook-summary">
+              Outside of mechanics programming, I'm drawn to soft twilight palettes, celestial themes, ambient low-poly environments, and game worlds that balance quiet mystery with responsive player feedback.
+            </p>
+            <ul class="scrapbook-tags" aria-label="Tags">
+              <li class="scrapbook-tag">#VisualMood</li>
+              <li class="scrapbook-tag">#Atmosphere</li>
+              <li class="scrapbook-tag">#Worldbuilding</li>
+            </ul>
+          </article>
+
+          <!-- Card 4: Future Art & Clips -->
+          <article class="scrapbook-card" style="border-style: dashed; border-color: rgba(185, 169, 209, 0.3);">
+            <div class="scrapbook-badge" style="background: rgba(185,169,209,0.12); color: var(--lavender-200); border-color: rgba(185,169,209,0.35);">✦ Collector Slot</div>
+            <h3 class="scrapbook-title">Future Art, Clips &amp; Sketches Hub</h3>
+            <p class="scrapbook-summary">
+              This space is designed to collect gameplay clips, stream highlights, concept art, and audio/visual experiments as they come together. Entries are loaded dynamically from <code>data/personal-content.json</code> for seamless updates.
+            </p>
+            <div style="display:flex; gap:0.6rem; margin-bottom:1.1rem; flex-wrap:wrap;">
+              <a href="README.md" class="btn btn-secondary btn-sm">
+                Read How to Add Entries in README ↗
+              </a>
+            </div>
+            <ul class="scrapbook-tags" aria-label="Tags">
+              <li class="scrapbook-tag">#Scrapbook</li>
+              <li class="scrapbook-tag">#Clips</li>
+              <li class="scrapbook-tag">#WorkInProgress</li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Celestial Transition Divider -->
+    <div class="celestial-divider" aria-hidden="true">
+      <span class="celestial-star">✦</span>
+    </div>
+
+    <!-- Creator Socials Bar -->
+    <section class="section section-alt" aria-labelledby="creator-socials-heading">
+      <div class="container container-narrow" style="text-align: center;">
+        <div class="section-kicker">Find Me Online</div>
+        <h2 id="creator-socials-heading" class="section-title">Join the Stream &amp; Creative Circles</h2>
+        <p style="margin-inline: auto; margin-bottom: 2rem;">
+          Catch live prototypes, game jams, and behind-the-scenes development updates.
+        </p>
+
+        <div class="contact-actions">
+          <a href="https://twitch.tv/dracxvil" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+            Twitch: @dracxvil ↗
+          </a>
+          <a href="https://instagram.com/dracxvil" class="btn btn-rose" target="_blank" rel="noopener noreferrer">
+            Instagram: @dracxvil ↗
+          </a>
+          <a href="https://dracxvil.itch.io/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+            itch.io Games ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <span class="footer-brand-title">Gopal Krishna · Dracxvil</span>
+        <span>Creative Hub &amp; Digital Scrapbook</span>
+      </div>
+      <ul class="footer-links" aria-label="Footer navigation">
+        <li><a href="index.html" class="footer-link">Portfolio Home</a></li>
+        <li><a href="index.html#projects" class="footer-link">Projects</a></li>
+        <li><a href="https://twitch.tv/dracxvil" class="footer-link" target="_blank" rel="noopener noreferrer">Twitch</a></li>
+        <li><a href="index.html#contact" class="footer-link">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/personal.js"></script>
+</body>
+</html>

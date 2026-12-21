@@ -1,0 +1,57 @@
+[
+  {
+    "id": "entry-twitch-stream",
+    "title": "Live Game Dev & Prototyping Streams",
+    "category": "Twitch & Community",
+    "date": "Ongoing",
+    "badge": "Twitch Stream",
+    "summary": "Building mechanics live on Twitch, discussing system architecture, and testing chat-interactive features with viewers in real time. It's where TypeFighterOnStream was tested and refined.",
+    "links": [
+      {
+        "label": "Visit Twitch Channel",
+        "url": "https://twitch.tv/dracxvil"
+      }
+    ],
+    "tags": ["Streaming", "Live Prototyping", "Community", "Twitch"]
+  },
+  {
+    "id": "entry-chat-mechanics",
+    "title": "Dev Note: Why Chat-Driven Mechanics Fascinate Me",
+    "category": "Design Thoughts",
+    "date": "Design Notes",
+    "badge": "Devlog Note",
+    "summary": "Most streaming games treat the chat room as a novelty voting poll. With TypeFighter, I wanted chat messages to become physical game entities with weight, pacing, and threat. The chaotic tension when a raid happens and a flood of words rushes the screen proved that audience input can fundamentally change game feel.",
+    "links": [
+      {
+        "label": "View Project Page",
+        "url": "projects/typefighteronstream.html"
+      }
+    ],
+    "tags": ["Game Design", "Audience Interaction", "Game Feel"]
+  },
+  {
+    "id": "entry-creative-interests",
+    "title": "Aesthetic Worlds & Dreamy Visuals",
+    "category": "Inspirations & Mood",
+    "date": "Moodboard",
+    "badge": "Inspiration",
+    "summary": "Outside of mechanics programming, I'm drawn to soft twilight palettes, celestial themes, ambient low-poly environments, and game worlds that balance quiet mystery with responsive player feedback.",
+    "links": [],
+    "tags": ["Visual Mood", "Atmosphere", "Worldbuilding"]
+  },
+  {
+    "id": "entry-placeholder-art",
+    "title": "Future Art, Clips & Sketches Hub",
+    "category": "Creative Scrapbook",
+    "date": "Upcoming",
+    "badge": "Scrapbook Space",
+    "summary": "This space is designed to collect gameplay clips, stream highlights, concept art, and audio/visual experiments as they come together. Entries are loaded dynamically from this JSON file for seamless updates.",
+    "links": [
+      {
+        "label": "Read How to Add Entries in README",
+        "url": "README.md"
+      }
+    ],
+    "tags": ["Scrapbook", "Clips", "Work In Progress"]
+  }
+]

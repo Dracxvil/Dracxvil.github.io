@@ -1,0 +1,93 @@
+[
+  {
+    "id": "typefighteronstream",
+    "title": "TypeFighterOnStream",
+    "subtitle": "Twitch-Interactive Typing Defense",
+    "category": "Interactive Stream Game",
+    "status": "Published Alpha (itch.io)",
+    "summary": "A Twitch-integrated typing defense game where live chat messages spawn real-time enemies carrying message words, challenging the streamer to defeat them through accurate typing.",
+    "role": "Solo Gameplay Programmer & Designer",
+    "engine": "Unity 6",
+    "language": "C#",
+    "tech": [
+      "Unity 6",
+      "C#",
+      "Twitch Device Code Flow",
+      "Twitch IRC",
+      "Dynamic FIFO Queue",
+      "TextMeshPro",
+      "Unity Input System"
+    ],
+    "highlights": [
+      "Real-time Twitch authentication via Device Code Flow (OAuth)",
+      "Secure Twitch IRC integration parsing live chat into gameplay entities",
+      "Dynamic FIFO enemy queue ensuring zero dropped messages during chat spikes",
+      "Responsive combat loop with accuracy scoring, tower health, and game-over states"
+    ],
+    "detailUrl": "projects/typefighteronstream.html",
+    "playUrl": "https://dracxvil.itch.io/",
+    "repoUrl": "https://github.com/Dracxvil",
+    "featured": true,
+    "accentColor": "#b9a9d1"
+  },
+  {
+    "id": "slimepossession",
+    "title": "SlimePossession",
+    "subtitle": "Working Title · Systems Roguelike",
+    "category": "Gameplay Prototype",
+    "status": "In Development (Prototype)",
+    "summary": "An experimental top-down roguelike prototype exploring body-snatching mechanics, where players control an adaptable slime that possesses enemy archetypes to absorb their unique movement and combat abilities.",
+    "role": "Gameplay Programmer & Systems Designer",
+    "engine": "Unity",
+    "language": "C#",
+    "tech": [
+      "Unity",
+      "C#",
+      "Possession State Machine",
+      "Modular Enemy Behaviors",
+      "Procedural Generation Prototype",
+      "Emergent Interaction Systems"
+    ],
+    "highlights": [
+      "Decoupled possession controller that swaps active player controller into enemy entity structures",
+      "Inheritance of distinct enemy physics, attack patterns, and mobility restrictions upon possession",
+      "Prototype procedural room placement algorithm generating test dungeon layouts",
+      "Modular AI states built for clean separation between enemy autonomy and player override"
+    ],
+    "detailUrl": "projects/slimepossession.html",
+    "playUrl": "",
+    "repoUrl": "https://github.com/Dracxvil",
+    "featured": true,
+    "accentColor": "#d8a4b8"
+  },
+  {
+    "id": "afterimage-protocol",
+    "title": "Afterimage Protocol",
+    "subtitle": "Deterministic Time-Replay Puzzle",
+    "category": "Mechanics Prototype",
+    "status": "Mechanics Exploration",
+    "summary": "A mechanics-first puzzle game concept built around recording player movements and button activations, replaying them through autonomous 'afterimage' clones to solve multi-switch spatial puzzles.",
+    "role": "Gameplay Programmer",
+    "engine": "Unity",
+    "language": "C#",
+    "tech": [
+      "Unity",
+      "C#",
+      "Input Recording System",
+      "Deterministic Replay Engine",
+      "Clone Synchronization",
+      "Puzzle Trigger Architecture"
+    ],
+    "highlights": [
+      "Frame-by-frame and timestamped input recording pipeline to serialize player trajectories",
+      "Ghost clone playback system executing recorded inputs deterministically in physical simulation",
+      "Interlocking puzzle triggers and time-synchronized door/pressure-plate mechanisms",
+      "Systematic state reset and timeline rewind mechanics"
+    ],
+    "detailUrl": "projects/afterimage-protocol.html",
+    "playUrl": "",
+    "repoUrl": "https://github.com/Dracxvil",
+    "featured": true,
+    "accentColor": "#7e91ad"
+  }
+]

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SlimePossession — Project Case Study | Dracxvil</title>
+  <meta name="description" content="Technical exploration of SlimePossession: a top-down roguelike prototype exploring entity body-swapping state machines and modular AI in Unity & C#.">
+  <link rel="canonical" href="https://dracxvil.github.io/projects/slimepossession.html">
+
+  <!-- Distinctive Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="../index.html" class="brand-link" aria-label="Dracxvil Portfolio Homepage">
+        <span class="rune-mark" aria-hidden="true">✦</span>
+        <span>DRACXVIL</span>
+        <span class="brand-subtitle">Project Case Study</span>
+      </a>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+        ☰ Menu
+      </button>
+
+      <nav id="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="../index.html#projects" class="nav-link active">Projects</a></li>
+          <li><a href="../index.html#skills" class="nav-link">Skills</a></li>
+          <li><a href="../index.html#about" class="nav-link">About</a></li>
+          <li><a href="../personal.html" class="nav-link nav-link-personal">Personal</a></li>
+          <li><a href="../index.html#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <header class="project-detail-hero">
+      <div class="container">
+        <a href="../index.html#projects" class="back-link">
+          ← Back to Featured Projects
+        </a>
+
+        <div class="section-kicker">In Active Development · Prototype</div>
+        <h1 class="project-detail-title">SlimePossession <span style="font-size: 0.6em; color: var(--rose-300); font-weight: 400;">(Working Title)</span></h1>
+        <p class="project-detail-lead">
+          A top-down roguelike prototype exploring entity body-swapping: players control an inherently fragile slime that survives by possessing diverse enemy hosts and leveraging their disparate physics, weapons, and movement systems.
+        </p>
+
+        <div class="hero-actions" style="margin-top: 1.5rem;">
+          <a href="https://github.com/Dracxvil" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+            GitHub Repository (Pending Public Release) ↗
+          </a>
+        </div>
+
+        <div class="project-info-grid">
+          <div class="project-info-item">
+            <span class="project-info-label">Role</span>
+            <span class="project-info-value">Gameplay Programmer &amp; Systems Designer</span>
+          </div>
+          <div class="project-info-item">
+            <span class="project-info-label">Engine</span>
+            <span class="project-info-value">Unity (2D Top-Down)</span>
+          </div>
+          <div class="project-info-item">
+            <span class="project-info-label">Language</span>
+            <span class="project-info-value">C#</span>
+          </div>
+          <div class="project-info-item">
+            <span class="project-info-label">Status</span>
+            <span class="project-info-value">Mechanics &amp; Systems Prototype</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Celestial Transition Divider -->
+    <div class="celestial-divider" aria-hidden="true">
+      <span class="celestial-star">✦</span>
+    </div>
+
+    <div class="container project-content-section">
+
+      <!-- Section: Concept & Motivation -->
+      <section class="project-content-block">
+        <h2>Core Concept &amp; Design Goals</h2>
+        <p>
+          In most roguelikes, player progression is additive: characters collect passive relics, stat upgrades, and persistent weapons. <strong>SlimePossession</strong> experiments with a transient, mechanic-driven progression loop:
+        </p>
+        <p>
+          The player's baseline form is a slow, highly vulnerable slime with no standard offensive weapons. However, the slime has the ability to launch into and possess enemy organisms. Upon possession, the player's controller assumes full command of that host: its mass, acceleration curve, attack cooldowns, special moves, and vulnerabilities. When the host dies or is abandoned, the player ejects back into the vulnerable slime state, needing to quickly locate another body before being crushed.
+        </p>
+
+        <div class="project-callout">
+          <strong style="color: var(--lavender-200);">Design Intention:</strong>
+          <p style="margin-top: 0.5rem; margin-bottom: 0;">
+            Encourage players to constantly improvise and discard host bodies rather than turtling behind a single overpowered build. Every room becomes a tactical puzzle of which enemy to seize next.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section: Implemented Systems vs Future Plans -->
+      <section class="project-content-block">
+        <h2>Implemented Systems vs. Planned Work</h2>
+        <p>
+          To maintain engineering transparency, here is the clear distinction between what has been prototyped and implemented versus what is currently in design planning:
+        </p>
+
+        <h3 style="margin-top: 1.5rem; margin-bottom: 0.75rem;">Currently Implemented in Prototype:</h3>
+        <ul class="project-feature-list">
+          <li class="project-feature-item">
+            <span class="project-feature-bullet">✔</span>
+            <span class="project-feature-text"><strong>Possession State Machine:</strong> Decoupled controller component that detaches player input from the base slime, suppresses host AI logic, and binds input directly to host combat actions.</span>
+          </li>
+          <li class="project-feature-item">
+            <span class="project-feature-bullet">✔</span>
+            <span class="project-feature-text"><strong>Host Ejection &amp; Physics Hand-off:</strong> Vector-based launch mechanics allowing the slime to eject from compromised bodies with inherited momentum and brief invulnerability windows.</span>
+          </li>
+          <li class="project-feature-item">
+            <span class="project-feature-bullet">✔</span>
+            <span class="project-feature-text"><strong>Prototype Enemy Archetypes:</strong> Distinct test archetypes including a melee charger (heavy inertia, high close-range damage) and a ranged skirmisher (rapid directional firing, fragile frame).</span>
+          </li>
+          <li class="project-feature-item">
+            <span class="project-feature-bullet">✔</span>
+            <span class="project-feature-text"><strong>Grid-Based Room Prototype:</strong> Basic procedural room connection script testing enemy spawn distributions and camera framing.</span>
+          </li>
+        </ul>
+
+        <h3 style="margin-top: 2rem; margin-bottom: 0.75rem;">Under Active Development / Design Intentions:</h3>
+        <ul style="padding-left: 1.5rem; color: var(--text-secondary); margin-bottom: 1.75rem;">
+          <li>Host decay timer (forcing players to jump bodies before host organs fail).</li>
+          <li>Advanced room generation utilizing BSP (Binary Space Partitioning) for interconnected dungeon corridors.</li>
+          <li>Emergent environmental interactions (e.g. explosive hazards triggered by specific host types).</li>
+        </ul>
+      </section>
+
+      <!-- Section: Technical Architecture -->
+      <section class="project-content-block">
+        <h2>Architecture: Decoupling Input from Character Logic</h2>
+        <p>
+          A common anti-pattern in prototype development is hardcoding player controls directly inside character movement scripts. For a possession game, that approach quickly falls apart: if a player can possess any of 10 different enemies, you cannot rewrite player movement inside every enemy script.
+        </p>
+        <p>
+          Instead, I established an interface-based architecture using <code>IPossessable</code>:
+        </p>
+
+        <!-- Blueprint Schema Card -->
+        <div style="background: var(--bg-surface); border: 1px solid var(--border-medium); border-radius: var(--radius-md); padding: 1.5rem; margin-block: 1.75rem; box-shadow: var(--shadow-card);">
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom: 1px dashed var(--border-subtle); padding-bottom: 0.65rem; margin-bottom: 1rem; font-family: var(--font-mono); font-size: 0.78rem; color: var(--rose-300);">
+            <span>INTERFACE_SCHEMA: IPossessable.cs</span>
+            <span>MODULAR_STATE_HANDOFF</span>
+          </div>
+          <pre style="font-family: var(--font-mono); font-size: 0.84rem; color: var(--lavender-200); line-height: 1.6; overflow-x: auto;"><code>public interface IPossessable {
+    void OnPossessionInit(IPlayerController controller);
+    void HandleMovementInput(Vector2 moveVector);
+    void TriggerPrimaryAbility();
+    void OnEjected(Vector2 launchImpulse);
+}</code></pre>
+        </div>
+
+        <div class="project-callout project-callout-rose">
+          <strong style="color: var(--rose-200);">Interface-Driven Host Swapping:</strong>
+          <p style="margin-top: 0.5rem; margin-bottom: 0;">
+            Every eligible enemy entity implements <code>IPossessable</code>. When possession triggers, the enemy's AI brain is disabled, the camera target transitions, and input events pipe directly into the enemy's action interface. When ejection occurs, host death or AI recovery triggers cleanly without orphaned references.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section: Key Challenges -->
+      <section class="project-content-block">
+        <h2>Engineering Challenges &amp; Trade-offs</h2>
+        <p>
+          <strong>Camera Smoothness During Host Transfer:</strong> Sudden camera snaps when jumping between bodies caused disorientation and motion sickness. Implementing a dampening cinemachine virtual camera with dynamic look-ahead target transitions created a smooth, readable transfer experience.
+        </p>
+        <p>
+          <strong>Camera &amp; Collider Bounds:</strong> Slime hitboxes are small, whereas enemy archetypes vary from medium humanoids to wide quadrupeds. Collision layers must reconfigure on the fly during possession to prevent the new host from spawning embedded inside walls or adjacent colliders.
+        </p>
+      </section>
+
+      <div style="margin-top: 2.25rem;">
+        <a href="../index.html#projects" class="btn btn-secondary">← Back to All Projects</a>
+        <a href="typefighteronstream.html" class="btn btn-primary" style="margin-left: 0.75rem;">Next: TypeFighterOnStream Case Study →</a>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Celestial Transition Divider -->
+  <div class="celestial-divider" aria-hidden="true">
+    <span class="celestial-star">✦</span>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <span class="footer-brand-title">Gopal Krishna · Dracxvil</span>
+        <span>SlimePossession Prototype Case Study</span>
+      </div>
+      <ul class="footer-links">
+        <li><a href="../index.html" class="footer-link">Home</a></li>
+        <li><a href="../index.html#projects" class="footer-link">Projects</a></li>
+        <li><a href="../personal.html" class="footer-link">Personal Space</a></li>
+        <li><a href="../index.html#contact" class="footer-link">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TypeFighterOnStream — Project Case Study | Dracxvil</title>
+  <meta name="description" content="Technical case study of TypeFighterOnStream: a Twitch-integrated typing defense game built in Unity 6 & C# with live IRC parsing and dynamic queueing.">
+  <link rel="canonical" href="https://dracxvil.github.io/projects/typefighteronstream.html">
+
+  <!-- Distinctive Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Global Header -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="../index.html" class="brand-link" aria-label="Dracxvil Portfolio Homepage">
+        <span class="rune-mark" aria-hidden="true">✦</span>
+        <span>DRACXVIL</span>
+        <span class="brand-subtitle">Project Case Study</span>
+      </a>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+        ☰ Menu
+      </button>
+
+      <nav id="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="../index.html#projects" class="nav-link active">Projects</a></li>
+          <li><a href="../index.html#skills" class="nav-link">Skills</a></li>
+          <li><a href="../index.html#about" class="nav-link">About</a></li>
+          <li><a href="../personal.html" class="nav-link nav-link-personal">Personal</a></li>
+          <li><a href="../index.html#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- Project Hero Header -->
+    <header class="project-detail-hero">
+      <div class="container">
+        <a href="../index.html#projects" class="back-link">
+          ← Back to Featured Projects
+        </a>
+
+        <div class="section-kicker">Published Alpha · itch.io</div>
+        <h1 class="project-detail-title">TypeFighterOnStream</h1>
+        <p class="project-detail-lead">
+          A Twitch-integrated typing defense game where live chat messages transform into physical enemy entities that the streamer must eliminate by typing.
+        </p>
+
+        <div class="hero-actions" style="margin-top: 1.5rem;">
+          <a href="https://dracxvil.itch.io/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+            Download on itch.io ↗
+          </a>
+          <a href="https://github.com/Dracxvil" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+            View on GitHub ↗
+          </a>
+        </div>
+
+        <!-- Project Specification Grid -->
+        <div class="project-info-grid">
+          <div class="project-info-item">
+            <span class="project-info-label">Role</span>
+            <span class="project-info-value">Solo Developer (Design &amp; Code)</span>
+          </div>
+          <div class="project-info-item">
+            <span class="project-info-label">Engine &amp; Version</span>
+            <span class="project-info-value">Unity 6</span>
+          </div>
+          <div class="project-info-item">
+            <span class="project-info-label">Language</span>
+            <span class="project-info-value">C#</span>
+          </div>
+          <div class="project-info-item">
+            <span class="project-info-label">Key Systems</span>
+            <span class="project-info-value">Twitch OAuth, IRC, FIFO Queue</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Celestial Transition Divider -->
+    <div class="celestial-divider" aria-hidden="true">
+      <span class="celestial-star">✦</span>
+    </div>
+
+    <!-- Main Case Study Content -->
+    <div class="container project-content-section">
+
+      <!-- Section: Project Overview & Core Concept -->
+      <section class="project-content-block">
+        <h2>Concept &amp; Core Gameplay</h2>
+        <p>
+          <strong>TypeFighterOnStream</strong> was born out of an exploration of live-streaming interactivity. While many interactive stream tools rely on passive voting polls, TypeFighter transforms the chat feed into an active physical hazard.
+        </p>
+        <p>
+          Every message submitted in Twitch chat spawns an enemy unit marching toward the player's tower, displaying the <em>first word</em> of that message. To defend their tower, the player must type the displayed words in rapid succession. As chat activity intensifies, the game transitions from a measured typing test into a chaotic survival battle shaped entirely by the streamer's community.
+        </p>
+
+        <div class="project-callout">
+          <strong style="color: var(--lavender-200);">Core Design Hypothesis:</strong>
+          <p style="margin-top: 0.5rem; margin-bottom: 0;">
+            Turn audience members from passive spectators into active, unpredictable gameplay agents without requiring external controllers or viewer downloads.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section: Responsibilities & Scope -->
+      <section class="project-content-block">
+        <h2>My Role &amp; Contributions</h2>
+        <p>
+          I developed TypeFighterOnStream independently from initial brainstorm to published playable build on itch.io. My responsibilities encompassed:
+        </p>
+        <ul class="project-feature-list">
+          <li class="project-feature-item">
+            <span class="project-feature-bullet">✦</span>
+            <span class="project-feature-text"><strong>Gameplay Architecture:</strong> Built the typing detection engine, word matching logic, damage calculations, and game-over state machines.</span>
+          </li>
+          <li class="project-feature-item">
+            <span class="project-feature-bullet">✦</span>
+            <span class="project-feature-text"><strong>Twitch Device Flow Auth:</strong> Implemented RFC 8628 Device Authorization Grant, allowing streamers to securely link Twitch accounts via a short code without entering passwords in-game.</span>
+          </li>
+          <li class="project-feature-item">
+            <span class="project-feature-bullet">✦</span>
+            <span class="project-feature-text"><strong>Twitch IRC Parser:</strong> Programmed a persistent TCP socket client communicating with Twitch IRC servers to stream incoming channel messages in real time.</span>
+          </li>
+          <li class="project-feature-item">
+            <span class="project-feature-bullet">✦</span>
+            <span class="project-feature-text"><strong>Dynamic Queue Management:</strong> Engineered a FIFO message queue that prevents frame spikes and overlapping spawns during chat floods.</span>
+          </li>
+          <li class="project-feature-item">
+            <span class="project-feature-bullet">✦</span>
+            <span class="project-feature-text"><strong>UI &amp; Connection Feedback:</strong> Designed login/logout flows, active socket connection indicators, pause/restart menus, and score tracking displays.</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Section: Technical Architecture & Systems -->
+      <section class="project-content-block">
+        <h2>Technical Architecture &amp; Key Systems</h2>
+
+        <!-- In-Depth Blueprint Card -->
+        <div style="background: var(--bg-surface); border: 1px solid var(--border-medium); border-radius: var(--radius-md); padding: 1.5rem; margin-block: 1.75rem; box-shadow: var(--shadow-card);">
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom: 1px dashed var(--border-subtle); padding-bottom: 0.65rem; margin-bottom: 1rem; font-family: var(--font-mono); font-size: 0.78rem; color: var(--lavender-300);">
+            <span>PIPELINE: TWITCH_INGESTION_FLOW</span>
+            <span>FIFO_BUFFER // ZERO_LOSS</span>
+          </div>
+          <div style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-primary); line-height: 1.8;">
+            <span style="color: var(--rose-300);">[Twitch IRC Socket]</span> ➔ <span style="color: var(--bluegray-200);">Message Parser (PRIVMSG)</span> ➔ <span style="color: var(--lavender-200);">FIFO Dynamic Buffer</span> ➔ <span style="color: #6ee7b7;">Wave Spawner Engine</span> ➔ <span style="color: var(--text-primary);">Enemy Actor (Word Attached)</span>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 1.75rem; margin-bottom: 0.75rem;">1. Twitch Device Code Flow Authentication</h3>
+        <p>
+          Traditional web OAuth flows often require embedding a web browser or spinning up a local HTTP listener to intercept callback redirect URIs. To provide a seamless, secure user experience for streamers, I implemented the <strong>Device Authorization Grant (RFC 8628)</strong>:
+        </p>
+        <p>
+          The game requests an authorization code from Twitch's ID servers, presents an 8-character user code on screen, and directs the streamer to <code>twitch.tv/activate</code>. The game polls the OAuth endpoint until the streamer confirms authorization, retrieving an encrypted bearer token without ever handling user credentials directly.
+        </p>
+
+        <h3 style="margin-top: 1.75rem; margin-bottom: 0.75rem;">2. Real-Time IRC Chat Parser</h3>
+        <p>
+          Once authenticated, the client establishes a secure socket connection to Twitch's IRC edge servers (<code>irc.chat.twitch.tv</code>). The parser strips standard IRC protocol envelopes (PRIVMSG commands, badge tags, and timestamps) and isolates the viewer's username and message body, feeding it directly into the game's spawning pipeline.
+        </p>
+
+        <h3 style="margin-top: 1.75rem; margin-bottom: 0.75rem;">3. Dynamic FIFO Message Queue &amp; Burst Management</h3>
+        <p>
+          In streaming games, chat volume is non-linear. A sudden raid or excited chat reaction can generate 50 messages in 2 seconds. Spawning 50 enemy objects simultaneously in the same frame causes two severe problems: severe physics and render stutter, and enemies visually clipping on top of one another, making words unreadable.
+        </p>
+        <div class="project-callout project-callout-rose">
+          <strong style="color: var(--rose-200);">The Engineering Solution:</strong>
+          <p style="margin-top: 0.5rem; margin-bottom: 0;">
+            I built a dynamic FIFO (First-In, First-Out) queue buffer. Incoming chat messages are queued immediately on receipt so no viewer's message is ever discarded. The spawning system drains the queue at a controlled cadence that respects a maximum on-screen enemy threshold and lane separation, preserving order of arrival while keeping frame rates stable.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section: Key Challenges & Decisions -->
+      <section class="project-content-block">
+        <h2>Design Challenges &amp; Trade-offs</h2>
+        <p>
+          <strong>Balancing Typing Target Priority:</strong> Early playtests revealed that if two enemies shared the same starting letters, the typing parser needed clear rules on which enemy received input. I iterated on target-locking logic: once a player begins typing a specific word, focus locks onto that enemy until completion or until the word is reset, preventing accidental split-typing.
+        </p>
+        <p>
+          <strong>Profanity &amp; Word Sanitization:</strong> Because chat messages originate from unmoderated viewers, I incorporated basic word-length validation and sanitization filters to prevent malformed text strings from breaking TextMeshPro bounding boxes or injecting overflow characters.
+        </p>
+      </section>
+
+      <!-- Section: Status & Future Work -->
+      <section class="project-content-block">
+        <h2>Current Status &amp; Roadmap</h2>
+        <p>
+          TypeFighterOnStream is published as a playable Alpha build on itch.io. Current and planned explorations include:
+        </p>
+        <ul style="padding-left: 1.5rem; color: var(--text-secondary); margin-bottom: 1.75rem;">
+          <li>Viewer bonus modifiers (e.g., channel point redeems spawning boss-tier enemies with longer phrases).</li>
+          <li>Lane-based defenses or elemental word matching.</li>
+          <li>Refined audio feedback for keystroke combos and word completions.</li>
+        </ul>
+
+        <div style="margin-top: 2.25rem;">
+          <a href="../index.html#projects" class="btn btn-secondary">← Back to All Projects</a>
+          <a href="https://dracxvil.itch.io/" class="btn btn-primary" target="_blank" rel="noopener noreferrer" style="margin-left: 0.75rem;">Download on itch.io ↗</a>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- Celestial Transition Divider -->
+  <div class="celestial-divider" aria-hidden="true">
+    <span class="celestial-star">✦</span>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <span class="footer-brand-title">Gopal Krishna · Dracxvil</span>
+        <span>TypeFighterOnStream Case Study</span>
+      </div>
+      <ul class="footer-links">
+        <li><a href="../index.html" class="footer-link">Home</a></li>
+        <li><a href="../index.html#projects" class="footer-link">Projects</a></li>
+        <li><a href="../personal.html" class="footer-link">Personal Space</a></li>
+        <li><a href="../index.html#contact" class="footer-link">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Afterimage Protocol — Project Case Study | Dracxvil</title>
+  <meta name="description" content="Technical exploration of Afterimage Protocol: a puzzle prototype built around deterministic input recording, time-loop synchronization, and ghost playback in Unity & C#.">
+  <link rel="canonical" href="https://dracxvil.github.io/projects/afterimage-protocol.html">
+
+  <!-- Distinctive Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="../index.html" class="brand-link" aria-label="Dracxvil Portfolio Homepage">
+        <span class="rune-mark" aria-hidden="true">✦</span>
+        <span>DRACXVIL</span>
+        <span class="brand-subtitle">Project Case Study</span>
+      </a>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+        ☰ Menu
+      </button>
+
+      <nav id="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="../index.html#projects" class="nav-link active">Projects</a></li>
+          <li><a href="../index.html#skills" class="nav-link">Skills</a></li>
+          <li><a href="../index.html#about" class="nav-link">About</a></li>
+          <li><a href="../personal.html" class="nav-link nav-link-personal">Personal</a></li>
+          <li><a href="../index.html#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <header class="project-detail-hero">
+      <div class="container">
+        <a href="../index.html#projects" class="back-link">
+          ← Back to Featured Projects
+        </a>
+
+        <div class="section-kicker">Mechanics Exploration</div>
+        <h1 class="project-detail-title">Afterimage Protocol</h1>
+        <p class="project-detail-lead">
+          A mechanics-first puzzle game concept built around temporal synchronization: recording player movements and button activations, then replaying them through autonomous clones to solve multi-switch spatial puzzles solo.
+        </p>
+
+        <div class="hero-actions" style="margin-top: 1.5rem;">
+          <a href="https://github.com/Dracxvil" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+            GitHub Repository (Pending Public Release) ↗
+          </a>
+        </div>
+
+        <div class="project-info-grid">
+          <div class="project-info-item">
+            <span class="project-info-label">Role</span>
+            <span class="project-info-value">Gameplay Programmer</span>
+          </div>
+          <div class="project-info-item">
+            <span class="project-info-label">Engine</span>
+            <span class="project-info-value">Unity</span>
+          </div>
+          <div class="project-info-item">
+            <span class="project-info-label">Language</span>
+            <span class="project-info-value">C#</span>
+          </div>
+          <div class="project-info-item">
+            <span class="project-info-label">Key Systems</span>
+            <span class="project-info-value">Input Serialization, Ghost Replay</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Celestial Transition Divider -->
+    <div class="celestial-divider" aria-hidden="true">
+      <span class="celestial-star">✦</span>
+    </div>
+
+    <div class="container project-content-section">
+
+      <!-- Section: Concept & Motivation -->
+      <section class="project-content-block">
+        <h2>Concept &amp; Mechanics Premise</h2>
+        <p>
+          Many cooperative games rely on two players executing synchronized actions (such as holding two distant switches simultaneously to open a security bulkhead). <strong>Afterimage Protocol</strong> experiments with translating that cooperative dynamic into a single-player systems puzzle:
+        </p>
+        <p>
+          Players activate a recording loop, run to a switch, hold it for five seconds, and stop the recording. When the loop resets, an "afterimage" clone of their previous self materializes and faithfully re-enacts every physical action, allowing the actual player to sprint through the now-open gate and trigger the next sequential mechanism.
+        </p>
+
+        <div class="project-callout">
+          <strong style="color: var(--lavender-200);">Core Design Hypothesis:</strong>
+          <p style="margin-top: 0.5rem; margin-bottom: 0;">
+            Can a single player experience the spatial satisfaction of cooperative multiplayer puzzles by cooperating with their own recorded past actions?
+          </p>
+        </div>
+      </section>
+
+      <!-- Section: Technical Architecture -->
+      <section class="project-content-block">
+        <h2>Technical Architecture: Input Recording vs. Transform Telemetry</h2>
+        <p>
+          When building a ghost replay system in a physics-based engine, developers face a core architectural choice:
+        </p>
+
+        <!-- Chronograph Telemetry Card -->
+        <div style="background: var(--bg-surface); border: 1px solid var(--border-medium); border-radius: var(--radius-md); padding: 1.5rem; margin-block: 1.75rem; box-shadow: var(--shadow-card);">
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom: 1px dashed var(--border-subtle); padding-bottom: 0.65rem; margin-bottom: 1rem; font-family: var(--font-mono); font-size: 0.78rem; color: var(--bluegray-200);">
+            <span>TIMELINE_BUFFER: DETERMINISTIC_SERIALIZATION</span>
+            <span>DELTA_DRIFT: &lt; 0.05u</span>
+          </div>
+          <div style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-primary); line-height: 1.8;">
+            <span style="color: #6ee7b7;">[T_0 Live Motor]</span> ➔ Frame Input Ingest (Vector2, Jump, Interact) ➔ Timestamp Buffer ➔ <span style="color: var(--lavender-200);">[T_-1 Clone Playback]</span> ➔ Velocity Micro-Correction Anchor (every 60 steps)
+          </div>
+        </div>
+
+        <h3 style="margin-top: 1.75rem; margin-bottom: 0.75rem;">Approach A: Transform Snapshot Interpolation</h3>
+        <p>
+          Recording raw <code>(Position, Rotation)</code> vectors every frame and interpolating the clone across those coordinates. While simple to implement, this prevents the ghost clone from exerting physical force on dynamic rigidbodies or activating pressure-sensitive physics triggers reliably.
+        </p>
+
+        <h3 style="margin-top: 1.75rem; margin-bottom: 0.75rem;">Approach B: Deterministic Input Buffer (Adopted)</h3>
+        <p>
+          I opted to record timestamped input frames: directional vectors, jump triggers, and interaction key states serialized into a lightweight chronological buffer. During playback, an autonomous clone actor receives these recorded inputs frame-by-frame through the exact same character motor and physics pipeline as the live player.
+        </p>
+
+        <div class="project-callout project-callout-rose">
+          <strong style="color: var(--rose-200);">Solving Simulation Drift:</strong>
+          <p style="margin-top: 0.5rem; margin-bottom: 0;">
+            Pure input replay in physics engines can drift over time due to micro-variations in <code>Time.fixedDeltaTime</code>. To solve this, keyframe position anchors are recorded every 60 physics steps. If the simulated ghost drifts beyond a tiny positional tolerance threshold (&gt; 0.05 units), the motor applies a gentle corrective velocity vector to snap back to the recorded baseline without visual stutter.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section: Key Systems -->
+      <section class="project-content-block">
+        <h2>Key Implemented Systems</h2>
+        <ul class="project-feature-list">
+          <li class="project-feature-item">
+            <span class="project-feature-bullet">✦</span>
+            <span class="project-feature-text"><strong>Timeline Recorder:</strong> Captures user inputs, timestamps, and keyframe position telemetry into an expandable memory buffer.</span>
+          </li>
+          <li class="project-feature-item">
+            <span class="project-feature-bullet">✦</span>
+            <span class="project-feature-text"><strong>Ghost Playback Controller:</strong> Instantiates clone prefabs with ghost visual shaders that execute serialized input streams synchronously.</span>
+          </li>
+          <li class="project-feature-item">
+            <span class="project-feature-bullet">✦</span>
+            <span class="project-feature-text"><strong>Multi-Trigger Logic:</strong> Boolean logic gates (AND, OR, Sequenced latches) that evaluate state across multiple physical switches held by different clones.</span>
+          </li>
+          <li class="project-feature-item">
+            <span class="project-feature-bullet">✦</span>
+            <span class="project-feature-text"><strong>Timeline Reset &amp; Scrubbing:</strong> Clean state restoration mechanics ensuring all dynamic puzzle objects revert cleanly when a cycle resets.</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Section: Status & Placeholders -->
+      <section class="project-content-block">
+        <h2>Current Status &amp; Open Placeholders</h2>
+        <p>
+          This project exists as a verified mechanics prototype. As development continues, detailed performance benchmarks, gameplay demonstration clips, and open-source repository links will be linked below.
+        </p>
+
+        <div style="margin-top: 2.25rem;">
+          <a href="../index.html#projects" class="btn btn-secondary">← Back to All Projects</a>
+          <a href="slimepossession.html" class="btn btn-primary" style="margin-left: 0.75rem;">← Previous: SlimePossession Case Study</a>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- Celestial Transition Divider -->
+  <div class="celestial-divider" aria-hidden="true">
+    <span class="celestial-star">✦</span>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <span class="footer-brand-title">Gopal Krishna · Dracxvil</span>
+        <span>Afterimage Protocol Case Study</span>
+      </div>
+      <ul class="footer-links">
+        <li><a href="../index.html" class="footer-link">Home</a></li>
+        <li><a href="../index.html#projects" class="footer-link">Projects</a></li>
+        <li><a href="../personal.html" class="footer-link">Personal Space</a></li>
+        <li><a href="../index.html#contact" class="footer-link">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

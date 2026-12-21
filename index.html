@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dracxvil — Gopal Krishna | Game Developer &amp; Technical Game Designer</title>
+  <meta name="description" content="Portfolio of Gopal Krishna (Dracxvil), an aspiring game developer and technical game designer building mechanics-first gameplay systems and prototypes in Unity & C#.">
+  <link rel="canonical" href="https://dracxvil.github.io/">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dracxvil — Gopal Krishna | Game Developer & Technical Game Designer">
+  <meta property="og:description" content="Gameplay systems, rapid prototyping, and mechanics-first development in Unity & C#.">
+  <meta property="og:url" content="https://dracxvil.github.io/">
+
+  <!-- Distinctive Google Fonts: Fraunces (Whimsical Fantasy-Editorial Serif), Plus Jakarta Sans (Crisp Body), Caveat (Cozy Handwritten Accents) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body id="home">
+
+  <!-- Accessible Skip Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Global Header -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-link" aria-label="Dracxvil Portfolio Homepage">
+        <span class="rune-mark" aria-hidden="true">✦</span>
+        <span>DRACXVIL</span>
+        <span class="brand-subtitle">Gopal Krishna</span>
+      </a>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+        ☰ Menu
+      </button>
+
+      <nav id="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="personal.html" class="nav-link nav-link-personal">Personal</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- Hero Section with Celestial Astrolabe & Atmospheric Bloom -->
+    <section class="section hero-section" aria-labelledby="hero-title">
+      <div class="hero-bloom" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-grid">
+          
+          <div class="hero-content">
+            <div class="hero-eyebrow">
+              <span class="section-kicker" style="margin-bottom: 0;">Gameplay Systems &amp; Technical Game Design</span>
+              <span class="hero-status-pill" aria-label="Current status: Active prototyping">Active Prototyping</span>
+            </div>
+
+            <h1 id="hero-title" class="hero-title">
+              Building games from the <span class="text-gradient">mechanics out.</span>
+            </h1>
+
+            <p class="hero-lead">
+              Hi, I'm <strong>Gopal Krishna</strong> (known online as <strong>Dracxvil</strong>). I'm an aspiring game developer and technical game designer focused on gameplay programming, mechanics prototyping, and interactive architectures in Unity &amp; C#.
+            </p>
+
+            <p class="hero-bio">
+              I love taking a single core interaction—whether it's turning live Twitch chat into game entities or designing body-swapping possession state machines—and engineering responsive, modular systems around it to see what makes it compelling to play.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#projects" class="btn btn-primary">
+                View Featured Projects <span aria-hidden="true">↓</span>
+              </a>
+              <a href="assets/documents/resume.pdf" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+                View Résumé (PDF) <span aria-hidden="true">↗</span>
+              </a>
+              <a href="personal.html" class="btn btn-rose">
+                Visit Personal Space <span aria-hidden="true">✦</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Celestial Astrolabe & System Coordinate Ornament (Vector SVG) -->
+          <div class="hero-astrolabe-panel" aria-hidden="true">
+            <div class="astrolabe-wrapper">
+              <svg class="astrolabe-svg" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Concentric Orbital Guides -->
+                <circle cx="150" cy="150" r="135" class="astrolabe-ring-outer" stroke-width="1.2" />
+                <circle cx="150" cy="150" r="105" class="astrolabe-ring-mid" stroke-width="1.2" />
+                <circle cx="150" cy="150" r="75" class="astrolabe-ring-inner" stroke-width="1.5" />
+                
+                <!-- Crosshairs and System Coordinate Radii -->
+                <line x1="150" y1="10" x2="150" y2="290" stroke="rgba(185, 169, 209, 0.15)" stroke-width="1" stroke-dasharray="3 6" />
+                <line x1="10" y1="150" x2="290" y2="150" stroke="rgba(185, 169, 209, 0.15)" stroke-width="1" stroke-dasharray="3 6" />
+                
+                <!-- Constellation Node Pips & Quadrant Markers -->
+                <circle cx="150" cy="15" r="3.5" fill="#d8a4b8" />
+                <circle cx="285" cy="150" r="3.5" fill="#b9a9d1" />
+                <circle cx="150" cy="285" r="3.5" fill="#7e94b5" />
+                <circle cx="15" cy="150" r="3.5" fill="#edd0dc" />
+
+                <!-- Intermediate Celestial Markers -->
+                <circle cx="242" cy="75" r="2.5" fill="rgba(185, 169, 209, 0.6)" />
+                <circle cx="58" cy="225" r="2.5" fill="rgba(216, 164, 184, 0.6)" />
+                <circle cx="75" cy="58" r="2.5" fill="rgba(126, 148, 181, 0.6)" />
+                <circle cx="225" cy="242" r="2.5" fill="rgba(185, 169, 209, 0.6)" />
+
+                <!-- Core Gem & Rune -->
+                <circle cx="150" cy="150" r="38" class="astrolabe-core" stroke-width="1.5" />
+                <circle cx="150" cy="150" r="32" stroke="rgba(185, 169, 209, 0.3)" stroke-dasharray="2 4" />
+                <text x="150" y="152" class="astrolabe-rune">✦</text>
+
+                <!-- System Telemetry Labels around Rings -->
+                <text x="150" y="38" fill="rgba(185, 169, 209, 0.55)" font-family="var(--font-mono)" font-size="8" letter-spacing="2" text-anchor="middle">SYS.MECHANICS</text>
+                <text x="150" y="270" fill="rgba(216, 164, 184, 0.55)" font-family="var(--font-mono)" font-size="8" letter-spacing="2" text-anchor="middle">SYS.PROTOTYPES</text>
+                <text x="32" y="153" fill="rgba(126, 148, 181, 0.55)" font-family="var(--font-mono)" font-size="8" letter-spacing="1.5" text-anchor="middle">T_0:INPUT</text>
+                <text x="268" y="153" fill="rgba(185, 169, 209, 0.55)" font-family="var(--font-mono)" font-size="8" letter-spacing="1.5" text-anchor="middle">60_FPS</text>
+              </svg>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Celestial Transition Divider -->
+    <div class="celestial-divider" aria-hidden="true">
+      <span class="celestial-star">✦</span>
+    </div>
+
+    <!-- Selected Projects Section -->
+    <section id="projects" class="section section-alt" aria-labelledby="projects-heading">
+      <div class="container">
+        <header class="section-header">
+          <div class="section-kicker">Selected Work</div>
+          <h2 id="projects-heading" class="section-title">Mechanics-First Projects &amp; Systems</h2>
+          <p class="section-subtitle">
+            Focused prototypes and systems built with honest design reasoning, modular architecture, and real-time interaction. Click any card to explore its technical overview.
+          </p>
+        </header>
+
+        <!-- Project Cards Grid with Conceptual Vector Banners & Full-Card Interactivity -->
+        <div id="projects-dynamic-grid" class="projects-grid">
+          
+          <!-- Project 1: TypeFighterOnStream -->
+          <article class="project-card" onclick="window.location.href='projects/typefighteronstream.html'">
+            <div class="project-banner banner-typefighter" aria-hidden="true">
+              <div class="terminal-screen">
+                <div class="terminal-header">
+                  <span class="terminal-pulse">● LIVE CHAT INGEST</span>
+                  <span>SYS.IRC // 60 FPS</span>
+                </div>
+                <div class="terminal-body">
+                  &gt; STREAM_MSG: &quot;BOSS_INCOMING&quot;<br>
+                  &gt; TARGET: [ D E F E N D ] <span class="terminal-cursor"></span>
+                </div>
+                <div class="terminal-frequency">
+                  <span class="freq-bar" style="height: 40%"></span>
+                  <span class="freq-bar" style="height: 70%"></span>
+                  <span class="freq-bar" style="height: 90%"></span>
+                  <span class="freq-bar" style="height: 60%"></span>
+                  <span class="freq-bar" style="height: 85%"></span>
+                  <span class="freq-bar" style="height: 50%"></span>
+                  <span class="freq-bar" style="height: 75%"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-card-body">
+              <div class="project-meta-row">
+                <span class="pill-badge pill-badge-rose">Interactive Stream Game</span>
+                <span>Published Alpha (itch.io)</span>
+              </div>
+              <h3 class="project-title">
+                <a href="projects/typefighteronstream.html" class="project-card-cover-link">TypeFighterOnStream</a>
+              </h3>
+              <p class="project-subtitle">Twitch-Interactive Typing Defense</p>
+              <p class="project-desc">
+                An interactive typing defense game built in Unity that turns Twitch chat from passive spectators into active participants: live chat messages spawn real-time enemies carrying words the streamer must type to survive.
+              </p>
+              <ul class="project-tech-list" aria-label="Technologies used">
+                <li class="pill-badge">Unity 6</li>
+                <li class="pill-badge">C#</li>
+                <li class="pill-badge">Twitch Device Flow</li>
+                <li class="pill-badge">Twitch IRC</li>
+              </ul>
+              <div class="project-card-footer">
+                <a href="projects/typefighteronstream.html" class="project-link-main" tabindex="-1" aria-hidden="true">
+                  Explore Project <span aria-hidden="true">→</span>
+                </a>
+                <div class="project-links-ext">
+                  <a href="https://dracxvil.itch.io/" target="_blank" rel="noopener noreferrer">itch.io ↗</a>
+                  <a href="https://github.com/Dracxvil" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: SlimePossession -->
+          <article class="project-card" onclick="window.location.href='projects/slimepossession.html'">
+            <div class="project-banner banner-slime" aria-hidden="true">
+              <div class="slime-matrix">
+                <div class="possession-ring"></div>
+                <div class="slime-core"></div>
+              </div>
+              <div class="slime-telemetry">[HOST: ACTIVE // IPossessable]</div>
+            </div>
+
+            <div class="project-card-body">
+              <div class="project-meta-row">
+                <span class="pill-badge pill-badge-rose">Gameplay Prototype</span>
+                <span>In Development (Prototype)</span>
+              </div>
+              <h3 class="project-title">
+                <a href="projects/slimepossession.html" class="project-card-cover-link">SlimePossession</a>
+              </h3>
+              <p class="project-subtitle">Working Title · Systems Roguelike</p>
+              <p class="project-desc">
+                A top-down mechanics prototype centered on a vulnerable slime that possesses enemy entities, absorbing their unique physics, weapon systems, and behavioral archetypes to navigate procedurally generated chambers.
+              </p>
+              <ul class="project-tech-list" aria-label="Technologies used">
+                <li class="pill-badge">Unity</li>
+                <li class="pill-badge">C#</li>
+                <li class="pill-badge">State Machine</li>
+                <li class="pill-badge">Modular AI</li>
+              </ul>
+              <div class="project-card-footer">
+                <a href="projects/slimepossession.html" class="project-link-main" tabindex="-1" aria-hidden="true">
+                  Explore Project <span aria-hidden="true">→</span>
+                </a>
+                <div class="project-links-ext">
+                  <a href="https://github.com/Dracxvil" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: AfterImage Protocol -->
+          <article class="project-card" onclick="window.location.href='projects/afterimage-protocol.html'">
+            <div class="project-banner banner-afterimage" aria-hidden="true">
+              <div class="timeline-display">
+                <div class="timeline-track">
+                  <span>T_0 LIVE MOTOR</span>
+                  <span class="playback-node"></span>
+                </div>
+                <div class="timeline-track track-ghost">
+                  <span>T_-1 REPLAY GHOST</span>
+                  <span class="ghost-node"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-card-body">
+              <div class="project-meta-row">
+                <span class="pill-badge pill-badge-rose">Mechanics Prototype</span>
+                <span>Mechanics Exploration</span>
+              </div>
+              <h3 class="project-title">
+                <a href="projects/afterimage-protocol.html" class="project-card-cover-link">Afterimage Protocol</a>
+              </h3>
+              <p class="project-subtitle">Deterministic Time-Replay Puzzle</p>
+              <p class="project-desc">
+                A puzzle prototype exploring input serialization and deterministic replay. Players record their physical actions and replay them simultaneously through autonomous clone projections to solve multi-stage spatial puzzles solo.
+              </p>
+              <ul class="project-tech-list" aria-label="Technologies used">
+                <li class="pill-badge">Unity</li>
+                <li class="pill-badge">C#</li>
+                <li class="pill-badge">Input Recording</li>
+                <li class="pill-badge">Ghost Playback</li>
+              </ul>
+              <div class="project-card-footer">
+                <a href="projects/afterimage-protocol.html" class="project-link-main" tabindex="-1" aria-hidden="true">
+                  Explore Project <span aria-hidden="true">→</span>
+                </a>
+                <div class="project-links-ext">
+                  <a href="https://github.com/Dracxvil" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Celestial Transition Divider -->
+    <div class="celestial-divider" aria-hidden="true">
+      <span class="celestial-star">✦</span>
+    </div>
+
+    <!-- Skills Section — Grimoire / Systems Compendium Styling -->
+    <section id="skills" class="section" aria-labelledby="skills-heading">
+      <div class="container">
+        <header class="section-header">
+          <div class="section-kicker">Technical Competencies</div>
+          <h2 id="skills-heading" class="section-title">Tools &amp; Disciplines</h2>
+          <p class="section-subtitle">
+            A verified breakdown of engines, programming disciplines, and systems I actively work with. No arbitrary proficiency percentages.
+          </p>
+        </header>
+
+        <div class="skills-grid">
+          
+          <div class="skill-category-card">
+            <div class="skill-category-header">
+              <div class="skill-category-icon-wrapper" aria-hidden="true">⟡</div>
+              <h3 class="skill-category-title">Game Engines</h3>
+            </div>
+            <p style="font-size: 0.88rem; margin-bottom: 1.15rem; color: var(--text-muted);">Primary environments for gameplay prototypes and system architecture.</p>
+            <ul class="skill-tags">
+              <li class="skill-tag">Unity (Unity 6 / LTS)</li>
+              <li class="skill-tag">Component Architecture</li>
+              <li class="skill-tag">2D/3D Rigidbody Physics</li>
+              <li class="skill-tag">Rapid Prototyping Workflows</li>
+              <li class="skill-tag">Unreal Engine</li>
+              <li class="skill-tag">Ren'Py</li>
+              <li class="skill-tag">Unreal Engine</li>
+              <li class="skill-tag">Godot</li>
+            </ul>
+          </div>
+
+          <div class="skill-category-card">
+            <div class="skill-category-header">
+              <div class="skill-category-icon-wrapper" style="color: var(--rose-300);" aria-hidden="true">◈</div>
+              <h3 class="skill-category-title">Languages &amp; Logic</h3>
+            </div>
+            <p style="font-size: 0.88rem; margin-bottom: 1.15rem; color: var(--text-muted);">Core languages for gameplay mechanics, state handling, and web integration.</p>
+            <ul class="skill-tags">
+              <li class="skill-tag">C# (Primary Language)</li>
+              <li class="skill-tag">C++</li>
+              <li class="skill-tag">Blueprints(Unreal Engine)</li>
+              <li class="skill-tag">Object-Oriented Programming</li>
+              <li class="skill-tag">Python</li>
+              <li class="skill-tag">HTML5 / CSS3</li>
+              <li class="skill-tag">AI-Paired Programming</li>
+            </ul>
+          </div>
+
+          <div class="skill-category-card">
+            <div class="skill-category-header">
+              <div class="skill-category-icon-wrapper" style="color: var(--bluegray-300);" aria-hidden="true">⚙</div>
+              <h3 class="skill-category-title">Gameplay Systems</h3>
+            </div>
+            <p style="font-size: 0.88rem; margin-bottom: 1.15rem; color: var(--text-muted);">Architecture and implementation patterns used to build responsive game feel.</p>
+            <ul class="skill-tags">
+              <li class="skill-tag">Finite State Machines</li>
+              <li class="skill-tag">Dynamic Event Systems</li>
+              <li class="skill-tag">FIFO Queues &amp; Buffering</li>
+              <li class="skill-tag">Unity Input System</li>
+              <li class="skill-tag">TextMeshPro Dynamic Text</li>
+            </ul>
+          </div>
+
+          <div class="skill-category-card">
+            <div class="skill-category-header">
+              <div class="skill-category-icon-wrapper" style="color: var(--lavender-200);" aria-hidden="true">✦</div>
+              <h3 class="skill-category-title">APIs, Tools &amp; Workflow</h3>
+            </div>
+            <p style="font-size: 0.88rem; margin-bottom: 1.15rem; color: var(--text-muted);">External protocols, version control, and development environments.</p>
+            <ul class="skill-tags">
+              <li class="skill-tag">Twitch Device Code Flow (OAuth)</li>
+              <li class="skill-tag">Twitch IRC Integration</li>
+              <li class="skill-tag">Git &amp; GitHub Version Control</li>
+              <li class="skill-tag">Visual Studio / VS Code</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Celestial Transition Divider -->
+    <div class="celestial-divider" aria-hidden="true">
+      <span class="celestial-star">✦</span>
+    </div>
+
+    <!-- Professional About Me Section — Editorial Dossier -->
+    <section id="about" class="section section-alt" aria-labelledby="about-heading">
+      <div class="container">
+        <header class="section-header">
+          <div class="section-kicker">Background &amp; Philosophy</div>
+          <h2 id="about-heading" class="section-title">About Gopal Krishna</h2>
+          <p class="section-subtitle">
+            An engineering foundation rooted in Computer Science, driven by curiosity for gameplay mechanics and system architecture.
+          </p>
+        </header>
+
+        <div class="about-grid">
+          <div class="about-body">
+            <p>
+              I am a gameplay programmer and technical game designer currently studying <strong>Computer Science and Game Development</strong>. My work revolves around building mechanics-first prototypes: starting with a specific interaction hypothesis, constructing a playable system, and finding the fun through rapid experimentation and structured iteration.
+            </p>
+
+            <blockquote class="about-pullquote">
+              "A game's soul lives in its interactions—the moment a player's action meets the system's reaction."
+            </blockquote>
+
+            <p>
+              What excites me most in game development is the intersection between <strong>systems design and technical implementation</strong>. Whether that involves writing decoupled state machines so a slime can possess diverse enemy types, or designing queue systems to manage live chat traffic from hundreds of Twitch viewers without frame drops, I enjoy turning abstract design ideas into clean, maintainable code.
+            </p>
+            <p>
+              I am actively preparing for roles in <strong>gameplay programming</strong>, <strong>systems implementation</strong>, and <strong>technical game design</strong>. I am eager to collaborate with development teams that care about game feel, responsive mechanics, and engineering games that surprise players.
+            </p>
+            <div style="margin-top: 1.75rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+              <a href="assets/documents/resume.pdf" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+                Open Résumé (PDF) ↗
+              </a>
+              <a href="#contact" class="btn btn-primary">
+                Contact Me ↓
+              </a>
+            </div>
+          </div>
+
+          <aside class="about-aside-card" aria-label="Developer Dossier">
+            <h3 style="font-size: 1.2rem; margin-bottom: 1.35rem; color: var(--lavender-200);">Developer Dossier</h3>
+            <ul class="about-stats-list">
+              <li class="about-stat-item">
+                <span class="about-stat-label">Academic Background</span>
+                <span class="about-stat-value">Computer Science &amp; Game Development</span>
+              </li>
+              <li class="about-stat-item">
+                <span class="about-stat-label">Primary Discipline</span>
+                <span class="about-stat-value">Gameplay Programming &amp; Systems</span>
+              </li>
+              <li class="about-stat-item">
+                <span class="about-stat-label">Core Engine &amp; Language</span>
+                <span class="about-stat-value">Unity 6 / C#</span>
+              </li>
+              <li class="about-stat-item">
+                <span class="about-stat-label">Target Opportunities</span>
+                <span class="about-stat-value">Junior / Intern Gameplay &amp; Systems Roles</span>
+              </li>
+              <li class="about-stat-item">
+                <span class="about-stat-label">Creative Corner</span>
+                <span class="about-stat-value"><a href="personal.html" style="color: var(--rose-300);">Visit Personal Space &amp; Streams ✦</a></span>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Celestial Transition Divider -->
+    <div class="celestial-divider" aria-hidden="true">
+      <span class="celestial-star">✦</span>
+    </div>
+
+    <!-- Contact & Astral Sending Station -->
+    <section id="contact" class="section" aria-labelledby="contact-heading">
+      <div class="container container-narrow">
+        <div class="contact-panel">
+          <div class="section-kicker">Get In Touch</div>
+          <h2 id="contact-heading" class="section-title">Let’s talk mechanics, systems, and games.</h2>
+          <p>
+            Whether you are a recruiter looking for an eager gameplay programmer, a studio lead exploring technical game design talent, or a fellow indie developer interested in collaborating, my inbox is open.
+          </p>
+
+          <div class="contact-actions">
+            <!-- Single editable email point, synchronized with SITE_CONFIG in main.js -->
+            <a href="mailto:dracxvil@gmail.com" class="btn btn-primary" data-contact-email>
+              Send an Email ✉
+            </a>
+            <a href="assets/documents/resume.pdf" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+              View Résumé (PDF) ↗
+            </a>
+          </div>
+
+          <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 1.6rem;">
+            Direct Email: <a href="mailto:dracxvil@gmail.com" data-contact-email data-show-address style="color: var(--lavender-200);">gkgopalkrishna5@gmail.com</a>
+          </p>
+
+          <ul class="social-links-bar" aria-label="Professional and social profiles">
+            <li><a href="https://github.com/Dracxvil" class="social-link" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+            <li><a href="https://www.linkedin.com/in/gkgopalkrishna5" class="social-link" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+            <li><a href="https://dracxvil.itch.io/" class="social-link" target="_blank" rel="noopener noreferrer">itch.io ↗</a></li>
+            <li><a href="personal.html" class="social-link" style="color: var(--rose-300); border-color: rgba(216,164,184,0.35);">Personal Space &amp; Twitch ✦</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <span class="footer-brand-title">Gopal Krishna · Dracxvil</span>
+        <span>Aspiring Game Developer &amp; Technical Game Designer</span>
+      </div>
+      <ul class="footer-links" aria-label="Footer navigation">
+        <li><a href="#home" class="footer-link">Home</a></li>
+        <li><a href="#projects" class="footer-link">Projects</a></li>
+        <li><a href="#about" class="footer-link">About</a></li>
+        <li><a href="personal.html" class="footer-link">Personal Space</a></li>
+        <li><a href="assets/documents/resume.pdf" class="footer-link" target="_blank" rel="noopener noreferrer">Résumé</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Main JavaScript -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+
+# Internal documentation
+CONTENT_AUDIT.md
+CONTENT_TODO.md
+DEPLOYMENT.md
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Build and development files
+dist/
+build/
+.cache/
+.vite/
+
+# Debugging and logs
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+
+# Local Git backup - never upload
+.git-backup/
