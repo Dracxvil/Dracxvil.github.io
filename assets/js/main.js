@@ -102,9 +102,30 @@ async function initProjectsList() {
 }
 
 /**
- * Generate conceptual vector banner markup based on project ID
+ * Generate real media preview when available, or conceptual vector banner fallback
  */
-function getProjectBannerHTML(projectId) {
+function getProjectBannerHTML(project, pathPrefix) {
+  if (project.media && isSafeUrl(project.media)) {
+    const isVideo = /\.(mp4|webm)$/i.test(project.media);
+    const mediaSrc = /^(https?:)?\/\//i.test(project.media)
+      ? project.media
+      : `${pathPrefix}${project.media}`;
+
+    if (isVideo) {
+      return `
+        <div class="project-banner">
+          <video class="project-banner-media" src="${escapeHTML(mediaSrc)}" autoplay loop muted playsinline preload="metadata" aria-label="${escapeHTML(project.mediaAlt || project.title + " gameplay preview")}"></video>
+        </div>
+      `;
+    }
+    return `
+      <div class="project-banner">
+        <img class="project-banner-media" src="${escapeHTML(mediaSrc)}" alt="${escapeHTML(project.mediaAlt || project.title + " gameplay preview")}" loading="lazy">
+      </div>
+    `;
+  }
+
+  const projectId = project.id;
   if (projectId === "typefighteronstream") {
     return `
       <div class="project-banner banner-typefighter" aria-hidden="true">
@@ -136,7 +157,7 @@ function getProjectBannerHTML(projectId) {
           <div class="possession-ring"></div>
           <div class="slime-core"></div>
         </div>
-        <div class="slime-telemetry">[HOST: ACTIVE // IPossessable]</div>
+        <div class="slime-telemetry">[ENTITY: ACTIVE // STATE_SYNC]</div>
       </div>
     `;
   } else if (projectId === "afterimage-protocol") {
@@ -174,54 +195,70 @@ function renderProjects(container, projects, isSubPage) {
     const card = document.createElement("article");
     card.className = "project-card";
 
-    // Tech tags
+    // Tech tags (exclude engine if already shown prominently? Keep up to 4 concise tags)
     const techItems = (project.tech || [])
+      .filter(t => t !== project.engine && t !== project.language)
       .slice(0, 4)
       .map(t => `<li class="pill-badge">${escapeHTML(t)}</li>`)
       .join("");
 
+    // Engine + language line
+    const stackLabel = [project.engine, project.language].filter(Boolean).join(" · ");
+
     // Detail URL adjusting for sub-directories
     const detailUrl = `${pathPrefix}${project.detailUrl}`;
-    const bannerHTML = getProjectBannerHTML(project.id);
+    const bannerHTML = getProjectBannerHTML(project, pathPrefix);
+
+    const extLinks = [];
+    if (project.playUrl && isSafeUrl(project.playUrl)) {
+      extLinks.push(`<a href="${escapeHTML(project.playUrl)}" target="_blank" rel="noopener noreferrer">itch.io ↗</a>`);
+    }
+    if (project.repoUrl && isSafeUrl(project.repoUrl)) {
+      extLinks.push(`<a href="${escapeHTML(project.repoUrl)}" target="_blank" rel="noopener noreferrer">${escapeHTML(project.repoLabel || "GitHub")} ↗</a>`);
+    }
 
     card.innerHTML = `
       ${bannerHTML}
       <div class="project-card-body">
         <div class="project-meta-row">
           <span class="pill-badge pill-badge-rose">${escapeHTML(project.category || "Project")}</span>
-          <span>${escapeHTML(project.status || "")}</span>
+          <span class="project-status-label">${escapeHTML(project.status || "")}</span>
         </div>
         <h3 class="project-title">
           <a href="${escapeHTML(detailUrl)}" class="project-card-cover-link">${escapeHTML(project.title)}</a>
         </h3>
         <p class="project-subtitle">${escapeHTML(project.subtitle || "")}</p>
+        <div class="project-role-row">
+          ${project.role ? `<span><strong>Role:</strong> ${escapeHTML(project.role)}</span>` : ""}
+          ${stackLabel ? `<span><strong>Stack:</strong> ${escapeHTML(stackLabel)}</span>` : ""}
+        </div>
         <p class="project-desc">${escapeHTML(project.summary || "")}</p>
-        <ul class="project-tech-list" aria-label="Technologies used">
+        <ul class="project-tech-list" aria-label="Relevant technologies and systems">
           ${techItems}
         </ul>
         <div class="project-card-footer">
-          <a href="${escapeHTML(detailUrl)}" class="project-link-main" tabindex="-1" aria-hidden="true">
-            Explore Project Case Study <span aria-hidden="true">→</span>
-          </a>
+          <span class="project-link-main" aria-hidden="true">
+            View Project <span aria-hidden="true">→</span>
+          </span>
           <div class="project-links-ext">
-            ${project.playUrl ? `<a href="${escapeHTML(project.playUrl)}" target="_blank" rel="noopener noreferrer">itch.io ↗</a>` : ""}
-            ${project.repoUrl ? `<a href="${escapeHTML(project.repoUrl)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>` : ""}
+            ${extLinks.join("")}
           </div>
         </div>
       </div>
     `;
 
-    // Make entire card surface clickable to the case study
-    card.addEventListener("click", (e) => {
-      // Don't intercept clicks on external links
-      if (e.target.closest(".project-links-ext a")) {
-        return;
-      }
-      window.location.href = detailUrl;
-    });
-
     container.appendChild(card);
   });
+}
+
+/**
+ * Validate URL before injecting into href/src attributes
+ */
+function isSafeUrl(url) {
+  if (typeof url !== "string" || !url.trim()) return false;
+  const trimmed = url.trim();
+  if (/^(javascript|data|vbscript):/i.test(trimmed)) return false;
+  return true;
 }
 
 /**

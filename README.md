@@ -51,7 +51,7 @@ Your contact email is defined in **one central place** so you never have to sear
      name: "Gopal Krishna",
      handle: "Dracxvil",
      role: "Game Developer & Technical Game Designer",
-     email: "gkgopalkrishna5@gmail.com", // <-- Update this address
+     email: "dracxvil@gmail.com", // <-- Update this address
      ...
    };
    ```
@@ -153,7 +153,7 @@ The personal page combines live streams, devlogs, art snippets, and creative not
    *(Tip: WebP or compressed PNG/JPEG formats keep loading times fast).*
 2. In your HTML or project page, embed the image with descriptive alt text:
    ```html
-   <img src="../assets/images/projects/my-game-screenshot.webp" alt="Demonstration of the possession state machine transitioning between hosts" width="800" height="450">
+   <img src="../assets/images/projects/my-game-screenshot.webp" alt="Gameplay screenshot showing modular character systems in Unity" width="800" height="450">
    ```
 3. If an image is purely decorative, use empty alt text: `alt=""`.
 

@@ -46,17 +46,17 @@
 
   <main id="main-content">
 
-    <!-- Project Hero Header -->
+    <!-- Project Overview Header -->
     <header class="project-detail-hero">
       <div class="container">
         <a href="../index.html#projects" class="back-link">
           ← Back to Featured Projects
         </a>
 
-        <div class="section-kicker">Published Alpha · itch.io</div>
+        <div class="section-kicker">Interactive Stream Game · Published Alpha</div>
         <h1 class="project-detail-title">TypeFighterOnStream</h1>
         <p class="project-detail-lead">
-          A Twitch-integrated typing defense game where live chat messages transform into physical enemy entities that the streamer must eliminate by typing.
+          A Twitch-integrated typing defense game where live chat messages transform into enemy units carrying words the streamer must type to defend their tower.
         </p>
 
         <div class="hero-actions" style="margin-top: 1.5rem;">
@@ -64,27 +64,27 @@
             Download on itch.io ↗
           </a>
           <a href="https://github.com/Dracxvil" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
-            View on GitHub ↗
+            GitHub Profile ↗
           </a>
         </div>
 
         <!-- Project Specification Grid -->
         <div class="project-info-grid">
           <div class="project-info-item">
-            <span class="project-info-label">Role</span>
-            <span class="project-info-value">Solo Developer (Design &amp; Code)</span>
+            <span class="project-info-label">Genre</span>
+            <span class="project-info-value">Typing Defense · Stream-Interactive</span>
           </div>
           <div class="project-info-item">
-            <span class="project-info-label">Engine &amp; Version</span>
-            <span class="project-info-value">Unity 6</span>
+            <span class="project-info-label">Status</span>
+            <span class="project-info-value">Published Alpha (itch.io)</span>
           </div>
           <div class="project-info-item">
-            <span class="project-info-label">Language</span>
-            <span class="project-info-value">C#</span>
+            <span class="project-info-label">Engine &amp; Language</span>
+            <span class="project-info-value">Unity 6 · C#</span>
           </div>
           <div class="project-info-item">
-            <span class="project-info-label">Key Systems</span>
-            <span class="project-info-value">Twitch OAuth, IRC, FIFO Queue</span>
+            <span class="project-info-label">My Role</span>
+            <span class="project-info-value">Solo Developer &amp; Designer</span>
           </div>
         </div>
       </div>
@@ -98,120 +98,139 @@
     <!-- Main Case Study Content -->
     <div class="container project-content-section">
 
-      <!-- Section: Project Overview & Core Concept -->
+      <!-- 1. Project Overview -->
       <section class="project-content-block">
-        <h2>Concept &amp; Core Gameplay</h2>
+        <h2>Project Overview</h2>
         <p>
-          <strong>TypeFighterOnStream</strong> was born out of an exploration of live-streaming interactivity. While many interactive stream tools rely on passive voting polls, TypeFighter transforms the chat feed into an active physical hazard.
+          <strong>TypeFighterOnStream</strong> was built independently in Unity 6 to explore real-time audience participation on live-streaming platforms. Rather than treating viewers as passive spectators or limiting chat to occasional voting polls, the game turns the live chat feed directly into gameplay.
         </p>
         <p>
-          Every message submitted in Twitch chat spawns an enemy unit marching toward the player's tower, displaying the <em>first word</em> of that message. To defend their tower, the player must type the displayed words in rapid succession. As chat activity intensifies, the game transitions from a measured typing test into a chaotic survival battle shaped entirely by the streamer's community.
+          Every message sent in Twitch chat spawns an enemy carrying the <em>first word</em> of that message. As chat activity rises, the pace escalates from a steady typing loop into a fast-paced defense encounter shaped by the streamer's audience.
         </p>
 
         <div class="project-callout">
-          <strong style="color: var(--lavender-200);">Core Design Hypothesis:</strong>
+          <strong style="color: var(--lavender-200);">Core Design Goal:</strong>
           <p style="margin-top: 0.5rem; margin-bottom: 0;">
-            Turn audience members from passive spectators into active, unpredictable gameplay agents without requiring external controllers or viewer downloads.
+            Turn Twitch chat from passive spectators into active gameplay participants—requiring no browser extensions, external controllers, or viewer downloads.
           </p>
         </div>
       </section>
 
-      <!-- Section: Responsibilities & Scope -->
+      <!-- 2. Core Gameplay / Features -->
       <section class="project-content-block">
-        <h2>My Role &amp; Contributions</h2>
+        <h2>Core Gameplay &amp; Features</h2>
         <p>
-          I developed TypeFighterOnStream independently from initial brainstorm to published playable build on itch.io. My responsibilities encompassed:
+          I handled design, gameplay programming, Twitch integration, and UI flow from initial prototype to the playable Alpha on itch.io:
         </p>
         <ul class="project-feature-list">
           <li class="project-feature-item">
             <span class="project-feature-bullet">✦</span>
-            <span class="project-feature-text"><strong>Gameplay Architecture:</strong> Built the typing detection engine, word matching logic, damage calculations, and game-over state machines.</span>
+            <span class="project-feature-text"><strong>Live Chat Enemy Spawning:</strong> Every incoming chat message maps to an enemy unit displaying the first word of the message.</span>
           </li>
           <li class="project-feature-item">
             <span class="project-feature-bullet">✦</span>
-            <span class="project-feature-text"><strong>Twitch Device Flow Auth:</strong> Implemented RFC 8628 Device Authorization Grant, allowing streamers to securely link Twitch accounts via a short code without entering passwords in-game.</span>
+            <span class="project-feature-text"><strong>Typing Combat Loop:</strong> Real-time keystroke validation, word matching, score tracking, and tower health management built with Unity Input System and TextMeshPro.</span>
           </li>
           <li class="project-feature-item">
             <span class="project-feature-bullet">✦</span>
-            <span class="project-feature-text"><strong>Twitch IRC Parser:</strong> Programmed a persistent TCP socket client communicating with Twitch IRC servers to stream incoming channel messages in real time.</span>
+            <span class="project-feature-text"><strong>Twitch Device Code Auth:</strong> Streamers connect their Twitch account using an activation code without entering passwords inside the game.</span>
           </li>
           <li class="project-feature-item">
             <span class="project-feature-bullet">✦</span>
-            <span class="project-feature-text"><strong>Dynamic Queue Management:</strong> Engineered a FIFO message queue that prevents frame spikes and overlapping spawns during chat floods.</span>
+            <span class="project-feature-text"><strong>Ordered Message Queue:</strong> Dynamic FIFO queue buffers burst chat traffic so incoming viewer interactions are preserved in arrival order.</span>
           </li>
           <li class="project-feature-item">
             <span class="project-feature-bullet">✦</span>
-            <span class="project-feature-text"><strong>UI &amp; Connection Feedback:</strong> Designed login/logout flows, active socket connection indicators, pause/restart menus, and score tracking displays.</span>
+            <span class="project-feature-text"><strong>Complete Game Flow &amp; UI:</strong> Endless survival loop with login/logout, main menu, live connection status indicators, pause menu, restart flow, and game-over screens.</span>
           </li>
         </ul>
       </section>
 
-      <!-- Section: Technical Architecture & Systems -->
+      <!-- 3. Technical Implementation -->
       <section class="project-content-block">
-        <h2>Technical Architecture &amp; Key Systems</h2>
+        <h2>Technical Implementation</h2>
+        <p>
+          The project connects external network protocols to core Unity gameplay systems through a straightforward ingestion pipeline:
+        </p>
 
-        <!-- In-Depth Blueprint Card -->
-        <div style="background: var(--bg-surface); border: 1px solid var(--border-medium); border-radius: var(--radius-md); padding: 1.5rem; margin-block: 1.75rem; box-shadow: var(--shadow-card);">
-          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom: 1px dashed var(--border-subtle); padding-bottom: 0.65rem; margin-bottom: 1rem; font-family: var(--font-mono); font-size: 0.78rem; color: var(--lavender-300);">
+        <div class="project-blueprint-card">
+          <div class="project-blueprint-header">
             <span>PIPELINE: TWITCH_INGESTION_FLOW</span>
-            <span>FIFO_BUFFER // ZERO_LOSS</span>
+            <span>FIFO_BUFFER // ORDERED_SPAWN</span>
           </div>
-          <div style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-primary); line-height: 1.8;">
-            <span style="color: var(--rose-300);">[Twitch IRC Socket]</span> ➔ <span style="color: var(--bluegray-200);">Message Parser (PRIVMSG)</span> ➔ <span style="color: var(--lavender-200);">FIFO Dynamic Buffer</span> ➔ <span style="color: #6ee7b7;">Wave Spawner Engine</span> ➔ <span style="color: var(--text-primary);">Enemy Actor (Word Attached)</span>
+          <div class="project-blueprint-body">
+            <span style="color: var(--rose-300);">[Twitch IRC Socket]</span> ➔ <span style="color: var(--bluegray-200);">Message Parser (PRIVMSG)</span> ➔ <span style="color: var(--lavender-200);">FIFO Dynamic Queue</span> ➔ <span style="color: #6ee7b7;">Enemy Spawner</span> ➔ <span style="color: var(--text-primary);">Typing Target Entity</span>
           </div>
         </div>
 
-        <h3 style="margin-top: 1.75rem; margin-bottom: 0.75rem;">1. Twitch Device Code Flow Authentication</h3>
+        <h3 style="margin-top: 1.75rem; margin-bottom: 0.75rem;">Twitch Device Code Flow Authentication</h3>
         <p>
-          Traditional web OAuth flows often require embedding a web browser or spinning up a local HTTP listener to intercept callback redirect URIs. To provide a seamless, secure user experience for streamers, I implemented the <strong>Device Authorization Grant (RFC 8628)</strong>:
-        </p>
-        <p>
-          The game requests an authorization code from Twitch's ID servers, presents an 8-character user code on screen, and directs the streamer to <code>twitch.tv/activate</code>. The game polls the OAuth endpoint until the streamer confirms authorization, retrieving an encrypted bearer token without ever handling user credentials directly.
+          Standard web OAuth flows typically require embedding a browser view or spinning up a local HTTP listener to capture redirect callbacks. Implementing <strong>OAuth Device Code Flow (RFC 8628)</strong> removes that friction: the game requests a short user code, directs the streamer to <code>twitch.tv/activate</code>, and polls Twitch's authorization endpoint until the session token is granted—keeping user credentials outside the client.
         </p>
 
-        <h3 style="margin-top: 1.75rem; margin-bottom: 0.75rem;">2. Real-Time IRC Chat Parser</h3>
+        <h3 style="margin-top: 1.75rem; margin-bottom: 0.75rem;">Live IRC Chat Integration</h3>
         <p>
-          Once authenticated, the client establishes a secure socket connection to Twitch's IRC edge servers (<code>irc.chat.twitch.tv</code>). The parser strips standard IRC protocol envelopes (PRIVMSG commands, badge tags, and timestamps) and isolates the viewer's username and message body, feeding it directly into the game's spawning pipeline.
+          Once authenticated, the client connects to Twitch's IRC endpoint (<code>irc.chat.twitch.tv</code>) to receive live channel messages. The parser extracts <code>PRIVMSG</code> payloads, isolates the message body and first word, and forwards valid entries into the spawning queue.
         </p>
 
-        <h3 style="margin-top: 1.75rem; margin-bottom: 0.75rem;">3. Dynamic FIFO Message Queue &amp; Burst Management</h3>
+        <h3 style="margin-top: 1.75rem; margin-bottom: 0.75rem;">Dynamic FIFO Message Queue</h3>
         <p>
-          In streaming games, chat volume is non-linear. A sudden raid or excited chat reaction can generate 50 messages in 2 seconds. Spawning 50 enemy objects simultaneously in the same frame causes two severe problems: severe physics and render stutter, and enemies visually clipping on top of one another, making words unreadable.
+          Chat traffic arrives in unpredictable bursts. Spawning every incoming message on the same frame would cause enemy overlap and unreadable text. The dynamic FIFO queue stores excess messages when the battlefield reaches capacity and releases them in arrival order so viewer messages remain represented without crowding the screen.
         </p>
+      </section>
+
+      <!-- 4. Challenges & Problem Solving -->
+      <section class="project-content-block">
+        <h2>Challenges &amp; Problem Solving</h2>
         <div class="project-callout project-callout-rose">
-          <strong style="color: var(--rose-200);">The Engineering Solution:</strong>
+          <strong style="color: var(--rose-200);">Handling Chat Bursts Smoothly</strong>
           <p style="margin-top: 0.5rem; margin-bottom: 0;">
-            I built a dynamic FIFO (First-In, First-Out) queue buffer. Incoming chat messages are queued immediately on receipt so no viewer's message is ever discarded. The spawning system drains the queue at a controlled cadence that respects a maximum on-screen enemy threshold and lane separation, preserving order of arrival while keeping frame rates stable.
+            The biggest challenge during development was keeping gameplay responsive when chat activity spiked. Buffering incoming IRC messages in an ordered queue prevented enemies from overlapping on spawn and kept gameplay readable without discarding viewer participation.
           </p>
         </div>
-      </section>
-
-      <!-- Section: Key Challenges & Decisions -->
-      <section class="project-content-block">
-        <h2>Design Challenges &amp; Trade-offs</h2>
         <p>
-          <strong>Balancing Typing Target Priority:</strong> Early playtests revealed that if two enemies shared the same starting letters, the typing parser needed clear rules on which enemy received input. I iterated on target-locking logic: once a player begins typing a specific word, focus locks onto that enemy until completion or until the word is reset, preventing accidental split-typing.
+          <strong>Typing Target Priority:</strong> When multiple enemies shared the same starting letters, input ambiguity hurt responsiveness. Target-locking logic keeps focus on the active word once typing begins until it is cleared or reset, preventing accidental split-typing between enemies.
         </p>
         <p>
-          <strong>Profanity &amp; Word Sanitization:</strong> Because chat messages originate from unmoderated viewers, I incorporated basic word-length validation and sanitization filters to prevent malformed text strings from breaking TextMeshPro bounding boxes or injecting overflow characters.
+          <strong>Input Sanitization:</strong> Because chat text comes directly from live viewers, basic word-length validation and sanitization guard against malformed strings overflowing TextMeshPro bounds.
         </p>
       </section>
 
-      <!-- Section: Status & Future Work -->
+      <!-- 5. Development & Iteration -->
       <section class="project-content-block">
-        <h2>Current Status &amp; Roadmap</h2>
+        <h2>Development &amp; Iteration</h2>
         <p>
-          TypeFighterOnStream is published as a playable Alpha build on itch.io. Current and planned explorations include:
+          Development focused on getting the core loop running end-to-end early—linking authentication, live chat parsing, and typing defense—then iterating on queue handling, live connection status feedback, and pause/restart flow based on debugging and live testing.
         </p>
-        <ul style="padding-left: 1.5rem; color: var(--text-secondary); margin-bottom: 1.75rem;">
-          <li>Viewer bonus modifiers (e.g., channel point redeems spawning boss-tier enemies with longer phrases).</li>
-          <li>Lane-based defenses or elemental word matching.</li>
-          <li>Refined audio feedback for keystroke combos and word completions.</li>
+        <p>
+          Areas noted for future exploration beyond the current Alpha include:
+        </p>
+        <ul class="project-bullet-list">
+          <li>Viewer-triggered modifiers (for example, channel point redeems introducing tougher word enemies).</li>
+          <li>Expanded defense variations or elemental word interactions.</li>
+          <li>Additional audio feedback for typing combos and wave clears.</li>
         </ul>
+      </section>
 
-        <div style="margin-top: 2.25rem;">
+      <!-- 6. Media & Resources -->
+      <section class="project-content-block">
+        <h2>Media &amp; Resources</h2>
+        <div class="project-media-slot">
+          <div class="project-media-slot-label">Gameplay Media Pending Upload</div>
+          <p>
+            No fake mockups are shown here. Actual gameplay screenshots or GIFs will be placed in <code>assets/images/projects/</code> once captured.
+          </p>
+        </div>
+
+        <div class="project-resource-grid">
+          <a href="https://dracxvil.itch.io/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Download Alpha on itch.io ↗</a>
+          <a href="https://github.com/Dracxvil" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
+          <a href="https://twitch.tv/dracxvil" class="btn btn-rose" target="_blank" rel="noopener noreferrer">Watch Dev Streams on Twitch ↗</a>
+        </div>
+
+        <div class="project-nav-actions">
           <a href="../index.html#projects" class="btn btn-secondary">← Back to All Projects</a>
-          <a href="https://dracxvil.itch.io/" class="btn btn-primary" target="_blank" rel="noopener noreferrer" style="margin-left: 0.75rem;">Download on itch.io ↗</a>
+          <a href="slimepossession.html" class="btn btn-secondary">Next: SlimePossession →</a>
         </div>
       </section>
 
@@ -234,7 +253,7 @@
         <li><a href="../index.html" class="footer-link">Home</a></li>
         <li><a href="../index.html#projects" class="footer-link">Projects</a></li>
         <li><a href="../personal.html" class="footer-link">Personal Space</a></li>
-        <li><a href="../index.html#contact" class="footer-link">Contact</a></li>
+        <li><a href="mailto:dracxvil@gmail.com" class="footer-link" data-contact-email data-show-address>dracxvil@gmail.com</a></li>
       </ul>
     </div>
   </footer>

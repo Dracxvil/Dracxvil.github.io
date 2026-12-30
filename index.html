@@ -75,7 +75,7 @@
             </p>
 
             <p class="hero-bio">
-              I love taking a single core interaction—whether it's turning live Twitch chat into game entities or designing body-swapping possession state machines—and engineering responsive, modular systems around it to see what makes it compelling to play.
+              I love taking a single core interaction—whether it's turning live Twitch chat into game entities or building modular entity and state architectures in a top-down roguelite—and engineering responsive systems around it to see what makes it compelling to play.
             </p>
 
             <div class="hero-actions">
@@ -154,7 +154,7 @@
         <div id="projects-dynamic-grid" class="projects-grid">
           
           <!-- Project 1: TypeFighterOnStream -->
-          <article class="project-card" onclick="window.location.href='projects/typefighteronstream.html'">
+          <article class="project-card">
             <div class="project-banner banner-typefighter" aria-hidden="true">
               <div class="terminal-screen">
                 <div class="terminal-header">
@@ -180,25 +180,29 @@
             <div class="project-card-body">
               <div class="project-meta-row">
                 <span class="pill-badge pill-badge-rose">Interactive Stream Game</span>
-                <span>Published Alpha (itch.io)</span>
+                <span class="project-status-label">Published Alpha (itch.io)</span>
               </div>
               <h3 class="project-title">
                 <a href="projects/typefighteronstream.html" class="project-card-cover-link">TypeFighterOnStream</a>
               </h3>
               <p class="project-subtitle">Twitch-Interactive Typing Defense</p>
+              <div class="project-role-row">
+                <span><strong>Role:</strong> Solo Developer &amp; Designer</span>
+                <span><strong>Stack:</strong> Unity 6 · C#</span>
+              </div>
               <p class="project-desc">
-                An interactive typing defense game built in Unity that turns Twitch chat from passive spectators into active participants: live chat messages spawn real-time enemies carrying words the streamer must type to survive.
+                A Twitch-integrated typing defense game built in Unity where live chat messages spawn enemies carrying message words, challenging the streamer to defeat them through accurate typing.
               </p>
-              <ul class="project-tech-list" aria-label="Technologies used">
-                <li class="pill-badge">Unity 6</li>
-                <li class="pill-badge">C#</li>
-                <li class="pill-badge">Twitch Device Flow</li>
-                <li class="pill-badge">Twitch IRC</li>
+              <ul class="project-tech-list" aria-label="Relevant technologies and systems">
+                <li class="pill-badge">Twitch API</li>
+                <li class="pill-badge">OAuth Authentication</li>
+                <li class="pill-badge">IRC Integration</li>
+                <li class="pill-badge">TextMeshPro</li>
               </ul>
               <div class="project-card-footer">
-                <a href="projects/typefighteronstream.html" class="project-link-main" tabindex="-1" aria-hidden="true">
-                  Explore Project <span aria-hidden="true">→</span>
-                </a>
+                <span class="project-link-main" aria-hidden="true">
+                  View Project <span aria-hidden="true">→</span>
+                </span>
                 <div class="project-links-ext">
                   <a href="https://dracxvil.itch.io/" target="_blank" rel="noopener noreferrer">itch.io ↗</a>
                   <a href="https://github.com/Dracxvil" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
@@ -208,37 +212,41 @@
           </article>
 
           <!-- Project 2: SlimePossession -->
-          <article class="project-card" onclick="window.location.href='projects/slimepossession.html'">
+          <article class="project-card">
             <div class="project-banner banner-slime" aria-hidden="true">
               <div class="slime-matrix">
                 <div class="possession-ring"></div>
                 <div class="slime-core"></div>
               </div>
-              <div class="slime-telemetry">[HOST: ACTIVE // IPossessable]</div>
+              <div class="slime-telemetry">[ENTITY: ACTIVE // STATE_SYNC]</div>
             </div>
 
             <div class="project-card-body">
               <div class="project-meta-row">
-                <span class="pill-badge pill-badge-rose">Gameplay Prototype</span>
-                <span>In Development (Prototype)</span>
+                <span class="pill-badge pill-badge-rose">Top-Down Roguelite</span>
+                <span class="project-status-label">WIP · In Development</span>
               </div>
               <h3 class="project-title">
                 <a href="projects/slimepossession.html" class="project-card-cover-link">SlimePossession</a>
               </h3>
-              <p class="project-subtitle">Working Title · Systems Roguelike</p>
+              <p class="project-subtitle">Top-Down Roguelite (WIP)</p>
+              <div class="project-role-row">
+                <span><strong>Role:</strong> Gameplay Programmer</span>
+                <span><strong>Stack:</strong> Unity · C#</span>
+              </div>
               <p class="project-desc">
-                A top-down mechanics prototype centered on a vulnerable slime that possesses enemy entities, absorbing their unique physics, weapon systems, and behavioral archetypes to navigate procedurally generated chambers.
+                An in-development top-down roguelite focused on modular gameplay architecture, entity and character systems, state management, and reusable ability frameworks built through rapid prototyping.
               </p>
-              <ul class="project-tech-list" aria-label="Technologies used">
-                <li class="pill-badge">Unity</li>
-                <li class="pill-badge">C#</li>
-                <li class="pill-badge">State Machine</li>
-                <li class="pill-badge">Modular AI</li>
+              <ul class="project-tech-list" aria-label="Relevant technologies and systems">
+                <li class="pill-badge">State Management</li>
+                <li class="pill-badge">Modular Systems</li>
+                <li class="pill-badge">Entity Architecture</li>
+                <li class="pill-badge">Ability Systems</li>
               </ul>
               <div class="project-card-footer">
-                <a href="projects/slimepossession.html" class="project-link-main" tabindex="-1" aria-hidden="true">
-                  Explore Project <span aria-hidden="true">→</span>
-                </a>
+                <span class="project-link-main" aria-hidden="true">
+                  View Project <span aria-hidden="true">→</span>
+                </span>
                 <div class="project-links-ext">
                   <a href="https://github.com/Dracxvil" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
                 </div>
@@ -246,8 +254,8 @@
             </div>
           </article>
 
-          <!-- Project 3: AfterImage Protocol -->
-          <article class="project-card" onclick="window.location.href='projects/afterimage-protocol.html'">
+          <!-- Project 3: Afterimage Protocol -->
+          <article class="project-card">
             <div class="project-banner banner-afterimage" aria-hidden="true">
               <div class="timeline-display">
                 <div class="timeline-track">
@@ -263,26 +271,30 @@
 
             <div class="project-card-body">
               <div class="project-meta-row">
-                <span class="pill-badge pill-badge-rose">Mechanics Prototype</span>
-                <span>Mechanics Exploration</span>
+                <span class="pill-badge pill-badge-rose">Puzzle Prototype</span>
+                <span class="project-status-label">Prototype · Mechanics Exploration</span>
               </div>
               <h3 class="project-title">
                 <a href="projects/afterimage-protocol.html" class="project-card-cover-link">Afterimage Protocol</a>
               </h3>
               <p class="project-subtitle">Deterministic Time-Replay Puzzle</p>
+              <div class="project-role-row">
+                <span><strong>Role:</strong> Gameplay Programmer</span>
+                <span><strong>Stack:</strong> Unity · C#</span>
+              </div>
               <p class="project-desc">
-                A puzzle prototype exploring input serialization and deterministic replay. Players record their physical actions and replay them simultaneously through autonomous clone projections to solve multi-stage spatial puzzles solo.
+                A puzzle prototype built around recording player actions and replaying them through autonomous clones to solve synchronized multi-switch spatial puzzles solo.
               </p>
-              <ul class="project-tech-list" aria-label="Technologies used">
-                <li class="pill-badge">Unity</li>
-                <li class="pill-badge">C#</li>
+              <ul class="project-tech-list" aria-label="Relevant technologies and systems">
                 <li class="pill-badge">Input Recording</li>
-                <li class="pill-badge">Ghost Playback</li>
+                <li class="pill-badge">Deterministic Replay</li>
+                <li class="pill-badge">Clone Synchronization</li>
+                <li class="pill-badge">Puzzle Systems</li>
               </ul>
               <div class="project-card-footer">
-                <a href="projects/afterimage-protocol.html" class="project-link-main" tabindex="-1" aria-hidden="true">
-                  Explore Project <span aria-hidden="true">→</span>
-                </a>
+                <span class="project-link-main" aria-hidden="true">
+                  View Project <span aria-hidden="true">→</span>
+                </span>
                 <div class="project-links-ext">
                   <a href="https://github.com/Dracxvil" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
                 </div>
@@ -317,62 +329,83 @@
               <div class="skill-category-icon-wrapper" aria-hidden="true">⟡</div>
               <h3 class="skill-category-title">Game Engines</h3>
             </div>
-            <p style="font-size: 0.88rem; margin-bottom: 1.15rem; color: var(--text-muted);">Primary environments for gameplay prototypes and system architecture.</p>
             <ul class="skill-tags">
-              <li class="skill-tag">Unity (Unity 6 / LTS)</li>
-              <li class="skill-tag">Component Architecture</li>
-              <li class="skill-tag">2D/3D Rigidbody Physics</li>
-              <li class="skill-tag">Rapid Prototyping Workflows</li>
-              <li class="skill-tag">Unreal Engine</li>
-              <li class="skill-tag">Ren'Py</li>
+              <li class="skill-tag">Unity 6</li>
               <li class="skill-tag">Unreal Engine</li>
               <li class="skill-tag">Godot</li>
+              <li class="skill-tag">Ren'Py</li>
             </ul>
           </div>
 
           <div class="skill-category-card">
             <div class="skill-category-header">
               <div class="skill-category-icon-wrapper" style="color: var(--rose-300);" aria-hidden="true">◈</div>
-              <h3 class="skill-category-title">Languages &amp; Logic</h3>
+              <h3 class="skill-category-title">Programming Languages</h3>
             </div>
-            <p style="font-size: 0.88rem; margin-bottom: 1.15rem; color: var(--text-muted);">Core languages for gameplay mechanics, state handling, and web integration.</p>
             <ul class="skill-tags">
-              <li class="skill-tag">C# (Primary Language)</li>
+              <li class="skill-tag">C#</li>
               <li class="skill-tag">C++</li>
-              <li class="skill-tag">Blueprints(Unreal Engine)</li>
-              <li class="skill-tag">Object-Oriented Programming</li>
               <li class="skill-tag">Python</li>
+              <li class="skill-tag">Java</li>
+              <li class="skill-tag">Blueprints (Unreal Engine)</li>
               <li class="skill-tag">HTML5 / CSS3</li>
-              <li class="skill-tag">AI-Paired Programming</li>
             </ul>
           </div>
 
           <div class="skill-category-card">
             <div class="skill-category-header">
               <div class="skill-category-icon-wrapper" style="color: var(--bluegray-300);" aria-hidden="true">⚙</div>
-              <h3 class="skill-category-title">Gameplay Systems</h3>
+              <h3 class="skill-category-title">Gameplay Programming</h3>
             </div>
-            <p style="font-size: 0.88rem; margin-bottom: 1.15rem; color: var(--text-muted);">Architecture and implementation patterns used to build responsive game feel.</p>
             <ul class="skill-tags">
-              <li class="skill-tag">Finite State Machines</li>
-              <li class="skill-tag">Dynamic Event Systems</li>
-              <li class="skill-tag">FIFO Queues &amp; Buffering</li>
-              <li class="skill-tag">Unity Input System</li>
-              <li class="skill-tag">TextMeshPro Dynamic Text</li>
+              <li class="skill-tag">Gameplay Systems</li>
+              <li class="skill-tag">State Machines</li>
+              <li class="skill-tag">Input Systems</li>
+              <li class="skill-tag">Physics</li>
+              <li class="skill-tag">AI Behaviour</li>
+              <li class="skill-tag">Event-Driven Systems</li>
+              <li class="skill-tag">UI Programming</li>
             </ul>
           </div>
 
           <div class="skill-category-card">
             <div class="skill-category-header">
-              <div class="skill-category-icon-wrapper" style="color: var(--lavender-200);" aria-hidden="true">✦</div>
-              <h3 class="skill-category-title">APIs, Tools &amp; Workflow</h3>
+              <div class="skill-category-icon-wrapper" style="color: var(--lavender-200);" aria-hidden="true">◇</div>
+              <h3 class="skill-category-title">Software Architecture</h3>
             </div>
-            <p style="font-size: 0.88rem; margin-bottom: 1.15rem; color: var(--text-muted);">External protocols, version control, and development environments.</p>
             <ul class="skill-tags">
-              <li class="skill-tag">Twitch Device Code Flow (OAuth)</li>
-              <li class="skill-tag">Twitch IRC Integration</li>
-              <li class="skill-tag">Git &amp; GitHub Version Control</li>
-              <li class="skill-tag">Visual Studio / VS Code</li>
+              <li class="skill-tag">Component-Based Architecture</li>
+              <li class="skill-tag">Object-Oriented Programming</li>
+              <li class="skill-tag">Modular Systems</li>
+              <li class="skill-tag">Interfaces and Abstraction</li>
+              <li class="skill-tag">Queues &amp; Buffering</li>
+            </ul>
+          </div>
+
+          <div class="skill-category-card">
+            <div class="skill-category-header">
+              <div class="skill-category-icon-wrapper" style="color: var(--rose-200);" aria-hidden="true">⟐</div>
+              <h3 class="skill-category-title">Tools &amp; Development</h3>
+            </div>
+            <ul class="skill-tags">
+              <li class="skill-tag">Git</li>
+              <li class="skill-tag">GitHub</li>
+              <li class="skill-tag">Visual Studio</li>
+              <li class="skill-tag">Visual Studio Code</li>
+              <li class="skill-tag">TextMeshPro</li>
+            </ul>
+          </div>
+
+          <div class="skill-category-card">
+            <div class="skill-category-header">
+              <div class="skill-category-icon-wrapper" style="color: var(--bluegray-200);" aria-hidden="true">✦</div>
+              <h3 class="skill-category-title">Integrations</h3>
+            </div>
+            <ul class="skill-tags">
+              <li class="skill-tag">REST APIs</li>
+              <li class="skill-tag">Twitch API</li>
+              <li class="skill-tag">OAuth Authentication</li>
+              <li class="skill-tag">IRC Integration</li>
             </ul>
           </div>
 
@@ -407,7 +440,7 @@
             </blockquote>
 
             <p>
-              What excites me most in game development is the intersection between <strong>systems design and technical implementation</strong>. Whether that involves writing decoupled state machines so a slime can possess diverse enemy types, or designing queue systems to manage live chat traffic from hundreds of Twitch viewers without frame drops, I enjoy turning abstract design ideas into clean, maintainable code.
+              What excites me most in game development is the intersection between <strong>systems design and technical implementation</strong>. Whether that involves building modular character, state, and ability systems for an in-development roguelite, or designing queue systems to manage live chat traffic from Twitch viewers without frame drops, I enjoy turning abstract design ideas into clean, maintainable code.
             </p>
             <p>
               I am actively preparing for roles in <strong>gameplay programming</strong>, <strong>systems implementation</strong>, and <strong>technical game design</strong>. I am eager to collaborate with development teams that care about game feel, responsive mechanics, and engineering games that surprise players.
@@ -477,7 +510,7 @@
           </div>
 
           <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 1.6rem;">
-            Direct Email: <a href="mailto:dracxvil@gmail.com" data-contact-email data-show-address style="color: var(--lavender-200);">gkgopalkrishna5@gmail.com</a>
+            Direct Email: <a href="mailto:dracxvil@gmail.com" data-contact-email data-show-address style="color: var(--lavender-200);">dracxvil@gmail.com</a>
           </p>
 
           <ul class="social-links-bar" aria-label="Professional and social profiles">

@@ -1021,11 +1021,43 @@ code {
 
 .project-meta-row {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: 0.45rem 0.75rem;
   margin-bottom: 0.75rem;
   font-size: 0.8rem;
   color: var(--text-muted);
+}
+
+.project-status-label {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.project-role-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.7rem;
+  margin-bottom: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.project-role-row strong {
+  color: var(--bluegray-200);
+  font-weight: 500;
+}
+
+.project-banner-media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .project-title {
@@ -1065,8 +1097,10 @@ code {
 
 .project-card-footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 0.6rem 0.75rem;
   padding-top: 1.1rem;
   border-top: 1px solid var(--border-subtle);
   margin-top: auto;
@@ -1092,8 +1126,8 @@ code {
    -------------------------------------------------------------------------- */
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr));
-  gap: 1.65rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 1.5rem;
 }
 
 .skill-category-card {
@@ -1464,6 +1498,102 @@ code {
   line-height: 1.6;
 }
 
+/* Reusable Blueprint, List, Media Slot & Action Row for Project Pages */
+.project-blueprint-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  margin-block: 1.75rem;
+  box-shadow: var(--shadow-card);
+}
+
+.project-blueprint-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  border-bottom: 1px dashed var(--border-subtle);
+  padding-bottom: 0.65rem;
+  margin-bottom: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--lavender-300);
+}
+
+.project-blueprint-header--rose {
+  color: var(--rose-300);
+}
+
+.project-blueprint-header--bluegray {
+  color: var(--bluegray-200);
+}
+
+.project-blueprint-body {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+
+.project-bullet-list {
+  padding-left: 1.35rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.project-bullet-list li {
+  line-height: 1.65;
+  max-width: 72ch;
+}
+
+.project-media-slot {
+  background: rgba(25, 28, 46, 0.55);
+  border: 1px dashed var(--border-medium);
+  border-radius: var(--radius-md);
+  padding: clamp(1.5rem, 3.5vw, 2.25rem);
+  margin-block: 1.5rem;
+  text-align: center;
+}
+
+.project-media-slot-label {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--lavender-300);
+  margin-bottom: 0.5rem;
+}
+
+.project-media-slot p {
+  margin-inline: auto;
+  font-size: 0.94rem;
+  color: var(--text-muted);
+}
+
+.project-resource-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 1.5rem;
+  align-items: center;
+}
+
+.project-nav-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 2.25rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--border-subtle);
+  align-items: center;
+}
+
 /* --------------------------------------------------------------------------
    13. Personal Page Styling (`personal.html`) — Whimsical Scrapbook Identity
    -------------------------------------------------------------------------- */
@@ -1738,6 +1868,17 @@ code {
   }
 
   .hero-actions .btn {
+    width: 100%;
+  }
+
+  .project-nav-actions,
+  .project-resource-grid {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .project-nav-actions .btn,
+  .project-resource-grid .btn {
     width: 100%;
   }
 

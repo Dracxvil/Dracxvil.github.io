@@ -45,40 +45,41 @@
 
   <main id="main-content">
 
+    <!-- Project Overview Header -->
     <header class="project-detail-hero">
       <div class="container">
         <a href="../index.html#projects" class="back-link">
           ← Back to Featured Projects
         </a>
 
-        <div class="section-kicker">Mechanics Exploration</div>
+        <div class="section-kicker">Puzzle Prototype · Mechanics Exploration</div>
         <h1 class="project-detail-title">Afterimage Protocol</h1>
         <p class="project-detail-lead">
-          A mechanics-first puzzle game concept built around temporal synchronization: recording player movements and button activations, then replaying them through autonomous clones to solve multi-switch spatial puzzles solo.
+          A puzzle prototype built around temporal synchronization: recording player actions and replaying them through autonomous clones to solve multi-switch spatial puzzles solo.
         </p>
 
         <div class="hero-actions" style="margin-top: 1.5rem;">
           <a href="https://github.com/Dracxvil" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
-            GitHub Repository (Pending Public Release) ↗
+            GitHub Profile (Repo Pending Public Release) ↗
           </a>
         </div>
 
         <div class="project-info-grid">
           <div class="project-info-item">
-            <span class="project-info-label">Role</span>
+            <span class="project-info-label">Genre</span>
+            <span class="project-info-value">Puzzle · Time-Replay Mechanics</span>
+          </div>
+          <div class="project-info-item">
+            <span class="project-info-label">Status</span>
+            <span class="project-info-value">Prototype · Mechanics Exploration</span>
+          </div>
+          <div class="project-info-item">
+            <span class="project-info-label">Engine &amp; Language</span>
+            <span class="project-info-value">Unity · C#</span>
+          </div>
+          <div class="project-info-item">
+            <span class="project-info-label">My Role</span>
             <span class="project-info-value">Gameplay Programmer</span>
-          </div>
-          <div class="project-info-item">
-            <span class="project-info-label">Engine</span>
-            <span class="project-info-value">Unity</span>
-          </div>
-          <div class="project-info-item">
-            <span class="project-info-label">Language</span>
-            <span class="project-info-value">C#</span>
-          </div>
-          <div class="project-info-item">
-            <span class="project-info-label">Key Systems</span>
-            <span class="project-info-value">Input Serialization, Ghost Replay</span>
           </div>
         </div>
       </div>
@@ -91,93 +92,104 @@
 
     <div class="container project-content-section">
 
-      <!-- Section: Concept & Motivation -->
+      <!-- 1. Project Overview -->
       <section class="project-content-block">
-        <h2>Concept &amp; Mechanics Premise</h2>
+        <h2>Project Overview</h2>
         <p>
-          Many cooperative games rely on two players executing synchronized actions (such as holding two distant switches simultaneously to open a security bulkhead). <strong>Afterimage Protocol</strong> experiments with translating that cooperative dynamic into a single-player systems puzzle:
+          Many cooperative games rely on two players executing synchronized actions—such as holding distant switches simultaneously to open a gate. <strong>Afterimage Protocol</strong> translates that cooperative dynamic into a single-player puzzle prototype built in Unity and C#.
         </p>
-        <p>
-          Players activate a recording loop, run to a switch, hold it for five seconds, and stop the recording. When the loop resets, an "afterimage" clone of their previous self materializes and faithfully re-enacts every physical action, allowing the actual player to sprint through the now-open gate and trigger the next sequential mechanism.
-        </p>
-
         <div class="project-callout">
-          <strong style="color: var(--lavender-200);">Core Design Hypothesis:</strong>
+          <strong style="color: var(--lavender-200);">Core Design Question:</strong>
           <p style="margin-top: 0.5rem; margin-bottom: 0;">
-            Can a single player experience the spatial satisfaction of cooperative multiplayer puzzles by cooperating with their own recorded past actions?
+            Can a single player experience the spatial satisfaction of cooperative puzzles by coordinating with their own recorded past actions?
           </p>
         </div>
       </section>
 
-      <!-- Section: Technical Architecture -->
+      <!-- 2. Core Gameplay / Features -->
       <section class="project-content-block">
-        <h2>Technical Architecture: Input Recording vs. Transform Telemetry</h2>
+        <h2>Core Gameplay &amp; Features</h2>
         <p>
-          When building a ghost replay system in a physics-based engine, developers face a core architectural choice:
+          Players trigger a recording cycle, perform a sequence of movements and interactions, and reset the loop. An autonomous "afterimage" clone then replays the recorded run while the player moves through the puzzle space to activate the next switch or objective.
         </p>
-
-        <!-- Chronograph Telemetry Card -->
-        <div style="background: var(--bg-surface); border: 1px solid var(--border-medium); border-radius: var(--radius-md); padding: 1.5rem; margin-block: 1.75rem; box-shadow: var(--shadow-card);">
-          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom: 1px dashed var(--border-subtle); padding-bottom: 0.65rem; margin-bottom: 1rem; font-family: var(--font-mono); font-size: 0.78rem; color: var(--bluegray-200);">
-            <span>TIMELINE_BUFFER: DETERMINISTIC_SERIALIZATION</span>
-            <span>DELTA_DRIFT: &lt; 0.05u</span>
-          </div>
-          <div style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-primary); line-height: 1.8;">
-            <span style="color: #6ee7b7;">[T_0 Live Motor]</span> ➔ Frame Input Ingest (Vector2, Jump, Interact) ➔ Timestamp Buffer ➔ <span style="color: var(--lavender-200);">[T_-1 Clone Playback]</span> ➔ Velocity Micro-Correction Anchor (every 60 steps)
-          </div>
-        </div>
-
-        <h3 style="margin-top: 1.75rem; margin-bottom: 0.75rem;">Approach A: Transform Snapshot Interpolation</h3>
-        <p>
-          Recording raw <code>(Position, Rotation)</code> vectors every frame and interpolating the clone across those coordinates. While simple to implement, this prevents the ghost clone from exerting physical force on dynamic rigidbodies or activating pressure-sensitive physics triggers reliably.
-        </p>
-
-        <h3 style="margin-top: 1.75rem; margin-bottom: 0.75rem;">Approach B: Deterministic Input Buffer (Adopted)</h3>
-        <p>
-          I opted to record timestamped input frames: directional vectors, jump triggers, and interaction key states serialized into a lightweight chronological buffer. During playback, an autonomous clone actor receives these recorded inputs frame-by-frame through the exact same character motor and physics pipeline as the live player.
-        </p>
-
-        <div class="project-callout project-callout-rose">
-          <strong style="color: var(--rose-200);">Solving Simulation Drift:</strong>
-          <p style="margin-top: 0.5rem; margin-bottom: 0;">
-            Pure input replay in physics engines can drift over time due to micro-variations in <code>Time.fixedDeltaTime</code>. To solve this, keyframe position anchors are recorded every 60 physics steps. If the simulated ghost drifts beyond a tiny positional tolerance threshold (&gt; 0.05 units), the motor applies a gentle corrective velocity vector to snap back to the recorded baseline without visual stutter.
-          </p>
-        </div>
-      </section>
-
-      <!-- Section: Key Systems -->
-      <section class="project-content-block">
-        <h2>Key Implemented Systems</h2>
         <ul class="project-feature-list">
           <li class="project-feature-item">
             <span class="project-feature-bullet">✦</span>
-            <span class="project-feature-text"><strong>Timeline Recorder:</strong> Captures user inputs, timestamps, and keyframe position telemetry into an expandable memory buffer.</span>
+            <span class="project-feature-text"><strong>Timeline Recorder:</strong> Captures player inputs, timestamps, and anchor telemetry into a chronological memory buffer.</span>
           </li>
           <li class="project-feature-item">
             <span class="project-feature-bullet">✦</span>
-            <span class="project-feature-text"><strong>Ghost Playback Controller:</strong> Instantiates clone prefabs with ghost visual shaders that execute serialized input streams synchronously.</span>
+            <span class="project-feature-text"><strong>Ghost Playback Controller:</strong> Spawns clone actors that execute recorded input streams synchronously through the same movement pipeline.</span>
           </li>
           <li class="project-feature-item">
             <span class="project-feature-bullet">✦</span>
-            <span class="project-feature-text"><strong>Multi-Trigger Logic:</strong> Boolean logic gates (AND, OR, Sequenced latches) that evaluate state across multiple physical switches held by different clones.</span>
+            <span class="project-feature-text"><strong>Multi-Trigger Puzzle Logic:</strong> Boolean logic gates (AND, OR, sequenced latches) evaluating switches held across live and replayed runs.</span>
           </li>
           <li class="project-feature-item">
             <span class="project-feature-bullet">✦</span>
-            <span class="project-feature-text"><strong>Timeline Reset &amp; Scrubbing:</strong> Clean state restoration mechanics ensuring all dynamic puzzle objects revert cleanly when a cycle resets.</span>
+            <span class="project-feature-text"><strong>Cycle Reset &amp; State Restoration:</strong> Restores dynamic puzzle objects cleanly when a timeline loop resets.</span>
           </li>
         </ul>
       </section>
 
-      <!-- Section: Status & Placeholders -->
+      <!-- 3. Technical Implementation -->
       <section class="project-content-block">
-        <h2>Current Status &amp; Open Placeholders</h2>
+        <h2>Technical Implementation</h2>
         <p>
-          This project exists as a verified mechanics prototype. As development continues, detailed performance benchmarks, gameplay demonstration clips, and open-source repository links will be linked below.
+          Building a ghost replay system in a physics-driven engine presents a key architectural choice between interpolating recorded transforms or replaying deterministic inputs.
         </p>
 
-        <div style="margin-top: 2.25rem;">
+        <div class="project-blueprint-card">
+          <div class="project-blueprint-header project-blueprint-header--bluegray">
+            <span>TIMELINE_BUFFER: DETERMINISTIC_INPUT_REPLAY</span>
+            <span>KEYFRAME_ANCHOR_SYNC</span>
+          </div>
+          <div class="project-blueprint-body">
+            <span style="color: #6ee7b7;">[T_0 Live Motor]</span> ➔ Frame Input Ingest (Vector2, Jump, Interact) ➔ Timestamp Buffer ➔ <span style="color: var(--lavender-200);">[T_-1 Clone Playback]</span> ➔ Position Anchor Check
+          </div>
+        </div>
+
+        <h3 style="margin-top: 1.75rem; margin-bottom: 0.75rem;">Transform Snapshot Interpolation vs. Input Buffer Replay</h3>
+        <p>
+          <strong>Transform snapshots</strong> record raw position and rotation values each frame and interpolate between them. While simpler to build, kinematic interpolation makes it difficult for clones to push rigidbodies or interact naturally with physics-based triggers.
+        </p>
+        <p>
+          <strong>Deterministic input buffering</strong> (adopted here) records directional vectors, jump triggers, and interaction inputs in a lightweight chronological buffer. During playback, the clone receives those recorded inputs frame-by-frame through the same character motor and physics pipeline as the live player.
+        </p>
+      </section>
+
+      <!-- 4. Challenges & Problem Solving -->
+      <section class="project-content-block">
+        <h2>Challenges &amp; Problem Solving</h2>
+        <div class="project-callout project-callout-rose">
+          <strong style="color: var(--rose-200);">Mitigating Simulation Drift</strong>
+          <p style="margin-top: 0.5rem; margin-bottom: 0;">
+            Pure input replay in a physics engine can gradually drift due to tiny floating-point and <code>Time.fixedDeltaTime</code> variations. Recording periodic keyframe position anchors allows the playback controller to check divergence and apply gentle corrective velocity whenever a clone drifts outside tolerance.
+          </p>
+        </div>
+        <p>
+          <strong>Clean Loop Resets:</strong> Synchronized puzzles break quickly if doors, switches, or moving objects retain partial state after a rewind. Centralizing reset handlers ensures every interactive puzzle element returns reliably to its initial state at the start of a loop.
+        </p>
+      </section>
+
+      <!-- 5. Media & Resources -->
+      <section class="project-content-block">
+        <h2>Media &amp; Resources</h2>
+        <div class="project-media-slot">
+          <div class="project-media-slot-label">Gameplay Media Pending Upload</div>
+          <p>
+            No fake screenshots are included. Recorded puzzle clips or GIF demonstrations will be added in <code>assets/images/projects/</code> when available.
+          </p>
+        </div>
+
+        <div class="project-resource-grid">
+          <a href="https://github.com/Dracxvil" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">GitHub Profile (Repo Pending Public Release) ↗</a>
+        </div>
+
+        <div class="project-nav-actions">
           <a href="../index.html#projects" class="btn btn-secondary">← Back to All Projects</a>
-          <a href="slimepossession.html" class="btn btn-primary" style="margin-left: 0.75rem;">← Previous: SlimePossession Case Study</a>
+          <a href="slimepossession.html" class="btn btn-secondary">← Previous: SlimePossession</a>
+          <a href="typefighteronstream.html" class="btn btn-secondary">Next: TypeFighterOnStream →</a>
         </div>
       </section>
 
@@ -200,7 +212,7 @@
         <li><a href="../index.html" class="footer-link">Home</a></li>
         <li><a href="../index.html#projects" class="footer-link">Projects</a></li>
         <li><a href="../personal.html" class="footer-link">Personal Space</a></li>
-        <li><a href="../index.html#contact" class="footer-link">Contact</a></li>
+        <li><a href="mailto:dracxvil@gmail.com" class="footer-link" data-contact-email data-show-address>dracxvil@gmail.com</a></li>
       </ul>
     </div>
   </footer>
